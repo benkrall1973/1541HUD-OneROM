@@ -60,8 +60,5 @@ asset manifest](../ASSETS.sha256).
 These are profile inputs, not a composed OneROM image. The exact assembler
 source for the SpeedDOS program is not present, so users can prepare and
 compose the supplied image but cannot rebuild SpeedDOS from its original
-source here. The
-[RAMBoardII repository](https://github.com/ytmytm/1541-RAMBOardII) is a
-reference for related SpeedDOS builds, but its RAMBoard-II patches are not the
-source of this original-longboard profile. This is the tested profile; it does
-not include the unqualified RAMBoard/cache variant.
+source here. This is the tested original-longboard profile; it does not include
+any unqualified RAMBoard/cache variants.

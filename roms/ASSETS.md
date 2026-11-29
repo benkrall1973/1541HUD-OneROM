@@ -32,7 +32,7 @@ repository's MIT license does not cover these files.
 second 8 KiB matches `1541upper_sd`. For this profile, the A page is an exact
 copy of the upper/E page. The processed OneROM pages and C64 KERNAL are kept
 alongside these original inputs. These are the tested SpeedDOS+ profile
-assets; do not substitute the unrelated RAMBoard-II patch.
+assets.
 
 ## DolphinDOS 2.0
 
