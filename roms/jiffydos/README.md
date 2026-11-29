@@ -34,18 +34,14 @@ re-hosting the manuals or ROM bytes.
 This guide does not describe how to manufacture or distribute a JiffyDOS
 image. A lawful license for the source is required.
 
-## Experimental cable/RAMBoard patch notes
+## PiffyDOS patch-only material
 
-The project previously tested separate labels for a JiffyDOS “cable-safe”
-variant and a RAMBoard variant. The cable candidate changed three bytes at
-`$FF10` (`8E 03 18` to `EA EA EA`); it failed the Bruce Lee load test and is
-not a parallel transfer protocol or a validated patch. Do not use it as a
-release profile.
+The `patches/` subfolder contains a PiffyDOS 1.36 IPS delta for a licensed
+8 KiB C64 JiffyDOS 6.01 KERNAL. It contains no complete JiffyDOS or PiffyDOS
+ROM. Keep and obtain the base KERNAL under its own license; the patch does not
+grant ROM rights or claim that PiffyDOS is open-source. The upstream PiffyDOS
+documentation says the patcher is distributed through its download area, and
+the JiffyDOS download site lists a PiffyDOS patch-only product. See the
+[patch record](patches/README.md), [PiffyDOS documentation](https://weaselsworld.com/piffydos-documentation/),
+and [patch-only listing](https://www.jiffydos.de/17-c64sx64).
 
-The [RAMBoardII repository](https://github.com/ytmytm/1541-RAMBOardII)
-contains a JiffyDOS RAM patch for a different RAMBoard implementation. Its
-license and hardware/base-ROM assumptions do not establish that it can be
-reused on the original CLD RAMBoard and longboard 1541. This repository does
-not include that patch source or claim compatibility. JiffyDOS remains a
-serial protocol; the matching licensed C64 KERNAL is used for its serial fast
-path.
