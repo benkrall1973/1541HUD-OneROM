@@ -92,6 +92,10 @@ Control and Monitor firmware images are different board roles and are not
 interchangeable. See the [validation matrix](docs/VALIDATION_MATRIX.md) for
 what has been exercised on hardware and the boundaries of that evidence.
 
+### C64 KERNAL selector bootloader
+
+The public repository includes the MIT-licensed [C64 OneROM KERNAL selector source, compiled bootloader, and Fire-24-F build notes](c64-kernal-selector/README.md). The package contains no C64 ROM payloads. It documents the required 140 ns address-monitor build option and the boundary between a bootloader component and a complete board image.
+
 ### C64 OneROM configurator
 
 The repository also includes the **1541 OneROM Selector R20 V1.4.31** for
