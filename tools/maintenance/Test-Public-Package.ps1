@@ -312,21 +312,52 @@ foreach ($relative in $expectedMonitorInputs.Keys) {
 }
 
 $textExtensions = @('.md', '.ps1', '.cmd', '.json', '.py', '.h', '.c', '.txt', '.yml', '.yaml')
-# Upstream source and manuals legitimately contain example chip IDs and hashes.
-# Only reject known private identifiers and local operator paths, not every
-# sixteen-digit hexadecimal string in a third-party manual.
-$forbiddenText = '(?i)(C:\\Users\\A[d]min\\|/Users/A[d]min/|8FAEB3DEC304ADCF|77920CCCA13D0FC9)'
+# Keep private device identifiers as SHA-256 fingerprints so the package
+# boundary check can find them without publishing the identifiers themselves.
+$forbiddenIdentifierSha256 = @(
+    'C88EA7F9D57535A318D1B0E0A22F7948958AC408FB99D614EA002BBC5E18ACE7',
+    '387092E9F102A9804CD4258A5EE392A912D591F630921DAB8FACEF8FD6D02B90'
+)
+$forbiddenPath = '(?i)(C:\\Users\\A[d]min\\|/Users/A[d]min/)'
 $textHits = foreach ($file in Get-ChildItem -LiteralPath $PackageRoot -Recurse -Force -File) {
     $relative = $file.FullName.Substring($PackageRoot.Length + 1).Replace('\', '/')
     if ($relative -match '^\.buildtools/') { continue }
     if ($relative -match '^1541hud/releases/v0\.8\.0\.58/1541HUD_V0\.8\.0\.58\.(?:build|dist|onefile-build)/') { continue }
     if ($relative -eq 'tools/maintenance/Test-Public-Package.ps1') { continue }
     if ($textExtensions -notcontains $file.Extension) { continue }
-    Select-String -LiteralPath $file.FullName -Pattern $forbiddenText | ForEach-Object {
+    Select-String -LiteralPath $file.FullName -Pattern $forbiddenPath | ForEach-Object {
         "$($file.FullName.Substring($PackageRoot.Length + 1)):$($_.LineNumber):$($_.Line.Trim())"
     }
 }
-if ($textHits) { throw "Private path or serial-like data in public package:`n$($textHits -join "`n")" }
+$identifierHits = foreach ($file in Get-ChildItem -LiteralPath $PackageRoot -Recurse -Force -File) {
+    $relative = $file.FullName.Substring($PackageRoot.Length + 1).Replace('\', '/')
+    if ($relative -match '^\.buildtools/') { continue }
+    if ($relative -match '^1541hud/releases/v0\.8\.0\.58/1541HUD_V0\.8\.0\.58\.(?:build|dist|onefile-build)/') { continue }
+    if ($relative -eq 'tools/maintenance/Test-Public-Package.ps1') { continue }
+    if ($textExtensions -notcontains $file.Extension) { continue }
+    $lineNumber = 0
+    foreach ($line in [System.IO.File]::ReadAllLines($file.FullName)) {
+        $lineNumber++
+        foreach ($match in [regex]::Matches($line, '(?i)(?<![0-9a-f])[0-9a-f]{16,64}(?![0-9a-f])')) {
+            $candidate = $match.Value.ToUpperInvariant()
+            $bytes = [System.Text.Encoding]::ASCII.GetBytes($candidate)
+            $sha256 = [System.Security.Cryptography.SHA256]::Create()
+            try {
+                $digest = ([System.BitConverter]::ToString($sha256.ComputeHash($bytes))).Replace('-', '')
+            }
+            finally {
+                $sha256.Dispose()
+            }
+            if ($forbiddenIdentifierSha256 -contains $digest) {
+                "{0}:{1}: private serial-like identifier" -f $relative, $lineNumber
+            }
+        }
+    }
+}
+if ($textHits -or $identifierHits) {
+    $allHits = @($textHits) + @($identifierHits)
+    throw ("Private path or serial-like data in public package:" + [Environment]::NewLine + ($allHits -join [Environment]::NewLine))
+}
 
 $configuratorManifestPath = Join-Path $PackageRoot 'C64 Configurator/manifest.json'
 $configurator = Get-Content -LiteralPath $configuratorManifestPath -Raw | ConvertFrom-Json
