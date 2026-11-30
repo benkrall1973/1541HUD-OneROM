@@ -14,10 +14,10 @@ jobs:
     name: Package and HUD regression checks
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
@@ -54,7 +54,7 @@ jobs:
     name: Firmware protocol and cooperative wait checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Monitor transport and RPM validity
         run: |
           gcc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -I firmware-monitor/active-plugins/system/1541HUD-Monitor-USB/include firmware-monitor/tests/test_monitor_protocol.c firmware-monitor/active-plugins/system/1541HUD-Monitor-USB/src/monitor_protocol.c -o /tmp/monitor-protocol
@@ -74,7 +74,7 @@ jobs:
     name: Patched host CLI and ZIP regressions
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Select current stable Rust
         run: |
           rustup update stable --no-self-update
@@ -98,8 +98,8 @@ jobs:
     name: Build and test patched Windows CLI
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Select pinned Rust
@@ -110,7 +110,7 @@ jobs:
       - name: Build and test Windows CLI
         shell: pwsh
         run: ./tools/maintenance/Build-Windows-CLI.ps1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: windows-cli-tested
           path: .buildtools/windows-cli-package/
@@ -120,7 +120,7 @@ jobs:
     name: Full Fire-24G Control and Monitor ARM builds
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Select pinned Rust
         run: |
           rustup toolchain install 1.99.0 --profile minimal
@@ -136,7 +136,7 @@ jobs:
           bash tools/maintenance/Test-Source-Build.sh 2>&1 | tee .buildtools/source-check/full-build.log
       - name: Keep build evidence, not flashable test images
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: arm-build-evidence
           path: |
