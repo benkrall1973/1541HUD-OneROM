@@ -71,6 +71,7 @@ $required = @(
     'docs/PUBLIC_FIRE24G_RELEASES.md',
     'docs/STOCK_CONTROL_APPLY_ONLY_CANDIDATE_2026-11-10.md',
     'docs/PUBLIC_PACKAGE_MANIFEST.md',
+    'docs/README.md',
     'roms/README.md',
     'roms/ASSETS.md',
     'roms/ASSETS.sha256',
@@ -149,6 +150,20 @@ $required = @(
     'C64 Configurator/source/C64-OneROM-Configurator-r20-V1.4.31.bas',
     'C64 Configurator/source/scripts/tokenize_basic_v2.py',
     'C64 Configurator/releases/C64-OneROM-Configurator-r20-V1.4.31.PRG',
+    'c64-kernal-selector/README.md',
+    'c64-kernal-selector/c64_bootloader.bin',
+    'c64-kernal-selector/source/LICENSE',
+    'c64-kernal-selector/source/Makefile',
+    'c64-kernal-selector/source/c64boot.s',
+    'c64-kernal-selector/source/main.c',
+    'c64-kernal-selector/source/rbcp.h',
+    'c64-kernal-selector/source/rbcp.s',
+    'c64-kernal-selector/source/rbcp_config.inc',
+    'c64-kernal-selector/source/rbcp_defs.inc',
+    'c64-kernal-selector/source/rom_c64.cfg',
+    'c64-kernal-selector/source/rom_c64c.cfg',
+    'c64-kernal-selector/source/screen.h',
+    'c64-kernal-selector/source/screen.s',
     'C64 Configurator/Technical Guide.md',
     'tools/onerom-v0.6.0-hud1.exe',
     'tools/windows-cli-manifest.json',
@@ -165,6 +180,11 @@ $required = @(
 
 $missing = $required | Where-Object { -not (Test-Path -LiteralPath (Join-Path $PackageRoot $_)) }
 if ($missing) { throw "Public package is incomplete:`n$($missing -join "`n")" }
+$selectorBootloaderPath = Join-Path $PackageRoot 'c64-kernal-selector/c64_bootloader.bin'
+if ((Get-Item -LiteralPath $selectorBootloaderPath).Length -ne 8192 -or
+    (Get-Sha256Hex -Path $selectorBootloaderPath) -ne 'D379079AED4AB1D4AE26C86C50572FDE06FF54B60F44CD1F2149BC3C7418DE9C') {
+    throw 'C64 selector bootloader component size or SHA-256 is inconsistent.'
+}
 
 $hudArtifactRelative = '1541hud/releases/v0.8.0.58/1541HUD-V0.8.0.58-win-x64.exe'
 $hudArtifact = Join-Path $PackageRoot $hudArtifactRelative
@@ -242,7 +262,7 @@ $badPaths = Get-ChildItem -LiteralPath $PackageRoot -Recurse -Force -File |
         if ($relative -match '^1541hud/releases/v0\.8\.0\.58/1541HUD_V0\.8\.0\.58\.(?:build|dist|onefile-build)/') { return $false }
         # These are synthetic fixtures shipped in the pinned upstream source,
         # not commercial 1541/C64 ROM images. Keep the allowlist exact.
-        $relative -notmatch '^(source/one-rom-v0\.8\.1/images/test/(stub-(system|user)-plugin\.bin|0_63_(2048|4096|8192)\.rom|ff8192\.rom|rand_(0\.5KB|1KB|2KB|4KB|8KB|16KB|32KB|48KB|64KB|128KB|256KB|512KB|512KB_alt)\.rom|zero(3|8192)\.rom)|releases/onerom-1541HUD-Control-UB3-fire-24-g-stock-2rom-v0\.8\.1\.bin|releases/onerom-1541HUD-Control-UB3-fire-24-g-stock-2rom-apply-only-v0\.8\.1\.17\.bin|releases/onerom-1541HUD-Monitor-UB4-fire-24-g-v0\.8\.1\.32\.bin|tools/onerom-v0\.6\.0-hud1\.exe|1541hud/releases/v0\.8\.0\.58/1541HUD-V0\.8\.0\.58-win-x64\.exe|firmware-monitor/inputs/(1541-OneROM-Bootloader-Universal-v1\.1\.0|1541-c000\.325302-01)\.bin|roms/ramboard/original-cld/ramboard\.d64|C64 Configurator/releases/C64-OneROM-Configurator-r20-V1\.4\.31\.prg|C64 Configurator/build/C64-OneROM-Configurator-r20-V1\.4\.31\.prg)$' -and
+        $relative -notmatch '^(source/one-rom-v0\.8\.1/images/test/(stub-(system|user)-plugin\.bin|0_63_(2048|4096|8192)\.rom|ff8192\.rom|rand_(0\.5KB|1KB|2KB|4KB|8KB|16KB|32KB|48KB|64KB|128KB|256KB|512KB|512KB_alt)\.rom|zero(3|8192)\.rom)|releases/onerom-1541HUD-Control-UB3-fire-24-g-stock-2rom-v0\.8\.1\.bin|releases/onerom-1541HUD-Control-UB3-fire-24-g-stock-2rom-apply-only-v0\.8\.1\.17\.bin|releases/onerom-1541HUD-Monitor-UB4-fire-24-g-v0\.8\.1\.32\.bin|tools/onerom-v0\.6\.0-hud1\.exe|1541hud/releases/v0\.8\.0\.58/1541HUD-V0\.8\.0\.58-win-x64\.exe|firmware-monitor/inputs/(1541-OneROM-Bootloader-Universal-v1\.1\.0|1541-c000\.325302-01)\.bin|roms/ramboard/original-cld/ramboard\.d64|C64 Configurator/releases/C64-OneROM-Configurator-r20-V1\.4\.31\.prg|C64 Configurator/build/C64-OneROM-Configurator-r20-V1\.4\.31\.prg|c64-kernal-selector/c64_bootloader\.bin)$' -and
         $relative -notmatch '^roms/(stock-dos-2\.6|speeddos-plus|dolphindos-2)/.*\.(bin|rom)$' -and
         $relative -match $forbiddenPath
     }

@@ -15,7 +15,7 @@ make TARGET=c64c
 
 The default target creates an 8 KiB C64 KERNAL image. `TARGET=c64c` creates a 16 KiB C64C combined image. Build objects are kept under `source/build/`.
 
-The included `c64_bootloader.bin` is an 8 KiB bootloader component, not a complete OneROM firmware image and not something to flash directly to OneROM. Build a complete board image with the OneROM CLI and a config containing your own legally sourced KERNAL, BASIC, and character ROM files.
+The included `c64_bootloader.bin` is 8 KiB with SHA-256 `D379079AED4AB1D4AE26C86C50572FDE06FF54B60F44CD1F2149BC3C7418DE9C`. It is a bootloader component, not a complete OneROM firmware image and not something to flash directly to OneROM. Build a complete board image with the OneROM CLI and a config containing your own legally sourced KERNAL, BASIC, and character ROM files.
 
 ## C64 Fire-24-F build notes
 

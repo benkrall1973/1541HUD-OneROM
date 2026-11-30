@@ -1,9 +1,6 @@
 # Public package boundary
 
-This document defines what belongs in the **public** 1541HUD / OneROM
-Fire-24G repository. It is the current release boundary, not a plan for a
-future repository and not a substitute for the build or wiring guides.
-
+This document defines the public payload boundary for the 1541HUD / OneROM repository: Fire-24G firmware, C64-side tools, and ROM-library assets. It records what is public now, not a future repository plan. Use the build and wiring guides for operating instructions.
 ## Included and intentionally public
 
 | Area | Reason |
@@ -11,6 +8,7 @@ future repository and not a substitute for the build or wiring guides.
 | `roms/` and `roms/configs/` | Curated drive ROM/KERNAL assets, source references, RAMBoard docs, and ROM-free composition examples. JiffyDOS/S-JiffyDOS folders contain documentation and project-authored source only, without licensed payloads. See `roms/ASSETS.md` for provenance limits. |
 | `utilities/rom-pages/` and `tools/maintenance/` | ROM page utility, validator, and public-boundary records. |
 | `C64 Configurator/` | R20 V1.4.31 BASIC selector source, standard-library tokenizer, PowerShell build wrapper, tracked PRG, checksum manifest, and technical documentation. The PRG is the only newly permitted `.PRG` payload; no DOS ROM or C64 KERNAL payload is included. |
+| `c64-kernal-selector/` | MIT-licensed C64 OneROM menu bootloader source and an 8 KiB compiled bootloader component. SHA-256: `D379079AED4AB1D4AE26C86C50572FDE06FF54B60F44CD1F2149BC3C7418DE9C`. It is not a complete Fire-24-F firmware image and contains no DOS ROM payload. The package validator requires this exact path, byte count, and hash. |
 | `source/one-rom-v0.8.1` | Supported source derived from official `v0.8.1`, with checked-in host fixes, source provenance and unsupported GUI trees excluded. |
 | `overlays/host-dependencies-v0.8.1.*` and host dependency helpers/tests | Historical checksummed host patch and helpers. Current exports verify the incorporated fixes; the original snapshot is preserved in history/private backups. |
 | Active `1541HUD-USB-v0.8.1` and `1541HUD-Host-Control-v0.8.1` source | UB3 integration source. USB plugin 0.8.1.18 is the current source and supports the 10 selectable ROM slots used by the r21 image. The wrapper builds both plugins against the official pinned core in an ignored work tree. |
@@ -26,7 +24,7 @@ future repository and not a substitute for the build or wiring guides.
 | Area | Why it is excluded |
 | --- | --- |
 | `roms/private/` and arbitrary ROM payloads | `roms/private/` is ignored by Git and excluded from public packages. Only exact asset files listed in `roms/ASSETS.sha256` are permitted. |
-| Any composed firmware `.bin` except the three named Fire-24G images | Custom OneROM firmware images must not be added. ROM-library inputs are not composed firmware images. |
+| Any complete OneROM firmware `.bin` except the three named Fire-24G images | Custom composed firmware remains excluded. The separate `c64-kernal-selector/c64_bootloader.bin` is an 8 KiB bootloader component, not a complete board image; it is the one additional exact `.bin` exception, enforced by path, size, and SHA-256 in the package validator. ROM-library inputs follow their own exact asset allowlist. |
 | `firmware-*/releases/`, historical EXEs, `outputs/`, `work/`, and build kits | Generated artifacts, old candidates, or third-party material not yet cleared for public redistribution. |
 | Any unlisted `.PRG` file, including custom ROM/configuration payloads | Only `C64 Configurator/releases/C64-OneROM-Configurator-r20-V1.4.31.PRG` is allowed by the package validator. |
 | Licensed JiffyDOS ROMs and C64 KERNALs; S-JiffyDOS generated images/pages | JiffyDOS is commercial software. Public folders contain documentation and project-authored source only; builders supply licensed inputs. |
@@ -68,5 +66,4 @@ a drive ROM. See [notices](../NOTICE.md) and the
 - Exact source/build provenance for the checked-in SpeedDOS+ profile.
 - DOSNAME D64/PRG diagnostic utility is not included; its provenance and license must be cleared before adding it.
 - Exact V1.4.31 C64 screen-interaction retest; the checked-in source and PRG are a reproducible public baseline, not a claim of newly completed hardware qualification.
-- Additional prebuilt firmware binaries in the public Git tree beyond the named stock baseline, V53 candidate, and Monitor images. The separately attached r21 test candidate is a GitHub release asset and is not part of the tracked package; its source composition manifest is tracked.
-
+- Additional complete OneROM firmware binaries in the public Git tree beyond the three named Fire-24G images. The separately attached r21 test candidate is a GitHub release asset and is not tracked in Git. The C64 bootloader component is not a complete OneROM image; its exact path and hash are separately allowlisted.

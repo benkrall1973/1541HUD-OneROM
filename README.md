@@ -212,20 +212,26 @@ the UB3 images above contain drive-side ROM profiles, not a C64 KERNAL replaceme
 
 ## Repository map
 
+For a task-based catalog of setup, build, release, hardware, and historical records, see the [documentation index](docs/README.md).
+
 | Folder | Contents |
 | --- | --- |
-| `releases/` | UB3 and UB4 firmware images and composition manifests |
-| `1541hud/` | Windows HUD source and launch/build files |
+| `releases/` | UB3/UB4 images, composition manifests, and public release records |
+| `1541hud/` | Windows HUD source, build, and release files |
 | `firmware-control/` | UB3 Control firmware and plugins |
 | `firmware-monitor/` | UB4 passive Monitor firmware and plugins |
-| `roms/` | DOS ROM pages, KERNALs, references, and ROM-free config examples |
-| `C64 Configurator/` | C64 selector source, build tools, release PRG, and checksums |
-| `docs/` | Wiring, build, flashing, and verification guides |
+| `roms/` | Drive DOS pages, KERNAL references, provenance, and ROM-free config examples |
+| `c64-kernal-selector/` | MIT-licensed OneROM selector source, 8 KiB bootloader component, and build notes |
+| `C64 Configurator/` | C64 drive-selector source, build tools, release PRG, and checksums |
+| `docs/` | Setup, task index, wiring, build, flashing, release, and qualification records |
 | `source/` | Supported OneROM source snapshot and provenance |
+| `overlays/`, `consolidation/`, `qualification/` | Host patches, clean build wrappers, and qualification artifacts |
+| `tools/`, `utilities/` | CLI, package validators, maintenance scripts, and ROM-page utilities |
 
 The supported base is the official OneROM v0.8.1 release. See the
 [source provenance](source/one-rom-v0.8.1/1541HUD-SOURCE.json),
-[contribution guide](CONTRIBUTING.md), and [safety notes](SECURITY.md).
+[contribution guide](CONTRIBUTING.md), [safety notes](SECURITY.md), and
+[package boundary](docs/PUBLIC_PACKAGE_MANIFEST.md).
 
 Disconnect drive power before changing wiring. Do not connect 5 V drive
 signals directly to 3.3 V OneROM GPIO. Verify the board role and serial before
