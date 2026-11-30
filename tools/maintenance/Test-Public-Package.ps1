@@ -320,7 +320,7 @@ $forbiddenIdentifierSha256 = @(
 )
 function Test-ForbiddenIdentifier {
     param(
-        [Parameter(Mandatory)][string]$Text,
+        [Parameter(Mandatory)][AllowEmptyString()][string]$Text,
         [Parameter(Mandatory)][string[]]$Hashes
     )
     foreach ($match in [regex]::Matches($Text, '(?i)(?<![0-9a-f])[0-9a-f]{16,64}(?![0-9a-f])')) {
