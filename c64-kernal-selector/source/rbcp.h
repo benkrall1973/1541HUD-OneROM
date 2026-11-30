@@ -61,5 +61,5 @@ typedef enum
     _28C64,
     _28C256,
     _28C512,
-    INVALID = 0xFF	
+    INVALID = 0xFF
 } RBCP_ROM_TYPE;

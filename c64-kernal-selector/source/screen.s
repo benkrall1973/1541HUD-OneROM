@@ -21,7 +21,7 @@ COLOR_RAM  := $d800
 _printCxy:
         pha             ; push character argument c on stack
         jsr popa        ; get y argument
-        jsr calcAddr    ; calculate screen and color RAM addresses      
+        jsr calcAddr    ; calculate screen and color RAM addresses
         jsr popa        ; get x argument
         tay
         pla             ; pop character from stack
@@ -37,7 +37,7 @@ _printSxy:
         sta ptr1        ; save string pointer (A/X)
         stx ptr1+1
         jsr popa        ; get y argument
-        jsr calcAddr    ; calculate screen and color RAM addresses      
+        jsr calcAddr    ; calculate screen and color RAM addresses
         jsr popa        ; get x argument
         tax             ; save x position in X
         clc
@@ -100,7 +100,7 @@ _clrScr:
         ldx #$00      ; intitialize address index
 @loop:
         lda #$20      ; load blank character
-        sta SCREEN_RAM,x 
+        sta SCREEN_RAM,x
         sta SCREEN_RAM+$100,x
         sta SCREEN_RAM+$200,x
         sta SCREEN_RAM+$300,x
@@ -121,7 +121,7 @@ _waitVsync:
         bit     VIC_CTRL1
         bmi     @wait
         rts
-		
+
 ; conversion of printable petscii code in A to screen code
 petscii:
         cmp #$40

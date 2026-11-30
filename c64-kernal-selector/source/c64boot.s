@@ -48,7 +48,7 @@
 
 .segment "ZEROPAGE"
 ; cc65 uses zeropage $02-$1A and RBCP library $F0-$FF
-_nrSets:       .res 1   ; number of available ROM sets 
+_nrSets:       .res 1   ; number of available ROM sets
 _selSet:       .res 1   ; selected ROM set
 _nrVect:       .res 1   ; number of selected Kernal vector
 _destVect:     .res 2   ; pointer to selected Kernal vector
@@ -66,7 +66,7 @@ coldStart:              ; C64 reset vector points here
         txs             ; intialize stack pointer
         cld
         stx _nrVect     ; source of Kernal vector jmp ($ff for reset)
-        
+
         lda #$08
         sta VIC_CTRL2   ; enable VIC (e.g. RAM refresh)
 
@@ -99,13 +99,13 @@ kernalStart:
         inc CURS_Y+1
         dex
         bne @loop
-        
+
         lda #10         ; initialise RBCP init error retrial counter
         sta _error
         jsr initOneROM  ; initialize One ROM
         lda _error
         bne bootMenu    ; display error message
-        
+
         lda #$7f        ; prepare the CIA to scan the keyboard
         sta $dc00       ; pull down row PA7
 
@@ -137,12 +137,12 @@ bootMenu:
         jsr zerobss     ; clear cc65 BSS segment
         jsr copydata    ; initialize cc65 DATA segment
         jsr initlib     ; run cc65 constructors
-        
+
         jsr readOneROM  ; read One ROM data for boot menu
         jsr _main       ; call main.c
 
 _exit:  jsr donelib     ; run cc65 destructors
-        
+
         jmp rememberROM ; save & activate selected ROM and return to C64
 
 ; -----------------------------------------------------------------------------
@@ -178,7 +178,7 @@ initOneROM:
 @error: lda #3          ; read selection from flash failed
 @exit:  sta _error
         rts
-        
+
 readOneROM:
         lda _error      ; skip to display previous error
         bne @ok         ; detected in initOneROM
@@ -195,7 +195,7 @@ readOneROM:
         lda #6          ; get device version failed
 @error: sta _error
 @ok:    rts
-        
+
 rememberROM:
         lda _selSet     ; slot selected in the menu
         sta rbcp_arg0
@@ -245,7 +245,7 @@ activateROM:
         lda _savePC
         pha             ; restore PC low byte on stack
         jmp (_destVect) ; continue selected Kernal routine
-@reset: 
+@reset:
         jmp (resetVector) ; C64 reset
 
 ; -----------------------------------------------------------------------------
@@ -271,20 +271,20 @@ initNoKernal:
         sta CIA2_PRA    ; set serial/va14/15 (clkhi)
         lda #$3f
         sta CIA2_DDRA   ; set serial in/out, va14/15out
-        
+
         lda #$e7        ; 6510 port output register:
         sta $0001       ; set motor on, hiram lowram charen high
         lda #$2f        ; 6510 data direction register:
         sta $0000       ; set motor out, sw in, wr out, control
-        
+
         ldx #47         ; initialize all VIC registers (screen disabled)
 @loop:  lda tvic-1,x
         sta VIC-1,x
         dex
         bne @loop
-        
+
         rts
-        
+
 tvic:   .byt 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0       ; sprites (0-16)
         .byt $8b,$37,0,0,0,$08,0,$17,$0f,0,0,0,0,0,0 ; data (17-31)
         .byt 0,0,1,2,3,4,0,1,2,3,4,5,6,7             ; regs 32-46
@@ -292,10 +292,10 @@ tvic:   .byt 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0       ; sprites (0-16)
 dummyVector:
         dec $d020
         jmp dummyVector
-        
+
 skipIRQ:
         rti
-        
+
 kernalCatch:
         sta _nrVect     ; save number of selected Kernal vector
         asl
@@ -309,12 +309,12 @@ kernalCatch:
         pla
         sta _savePC+1   ; save source PC high byte
         jmp kernalStart
-        
+
 CINT:   lda #0
         jmp kernalCatch
 IOINIT: lda #1
         jmp kernalCatch
-        
+
 ; -----------------------------------------------------------------------------
 .segment "JMPTBL"       ; catch JMP from Ultimax cartridges to Kernal routines
 
@@ -365,5 +365,3 @@ IOBASE: jmp dummyVector
 resetVector:
 .word   coldStart      ; reset vector
 .word   skipIRQ        ; IRQ/BRK vector
-
-

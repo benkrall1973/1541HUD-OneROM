@@ -40,7 +40,7 @@ CONFIG_RBCP_CMD_PAGE = $E0
 CONFIG_RBCP_CMD_PAGE_REL = ((CONFIG_RBCP_CMD_PAGE - CONFIG_ROM_BASE_HI) * $100 + CONFIG_ROM_BASE_OFFSET) / $100
 
 ; Set to the base address of the back channel region, if used.  Should not
-; conflict with the RBCP address read 
+; conflict with the RBCP address read
 CONFIG_RBCP_BCH_BASE = $E100
 
 ; Back-channel region start address, as a ROM-relative offset. Must be

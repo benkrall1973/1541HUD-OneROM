@@ -78,7 +78,7 @@ void initScreen(void)
     reverS(1);
     printSxy(8, 0, scrHeader);
 
-    if (error == 0x00) {    
+    if (error == 0x00) {
         printSxy(12, SCREENH-1, scrFooter);      // print menu screen
         printSxy(21, SCREENH-1, &rbcp[RBCP_DEVICE_VERSION]);
         reverS(0);
@@ -135,12 +135,12 @@ void handleInput(void)
 void main(void)
 {
     initScreen();
-    
+
     if (nrSets > 22) { nrSets = 22; }            // limit ROM sets to 22 including boot kernal
     if (nrSets < selSet) { selSet = 1; }
 
     while (running)
-    {    
+    {
         printSets();
         handleInput();
         waitVsync();                             // sync with screen to avoid flickering
