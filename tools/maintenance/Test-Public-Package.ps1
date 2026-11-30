@@ -318,6 +318,25 @@ $forbiddenIdentifierSha256 = @(
     'C88EA7F9D57535A318D1B0E0A22F7948958AC408FB99D614EA002BBC5E18ACE7',
     '387092E9F102A9804CD4258A5EE392A912D591F630921DAB8FACEF8FD6D02B90'
 )
+function Test-ForbiddenIdentifier {
+    param(
+        [Parameter(Mandatory)][string]$Text,
+        [Parameter(Mandatory)][string[]]$Hashes
+    )
+    foreach ($match in [regex]::Matches($Text, '(?i)(?<![0-9a-f])[0-9a-f]{16,64}(?![0-9a-f])')) {
+        $candidate = $match.Value.ToUpperInvariant()
+        $bytes = [System.Text.Encoding]::ASCII.GetBytes($candidate)
+        $sha256 = [System.Security.Cryptography.SHA256]::Create()
+        try {
+            $digest = ([System.BitConverter]::ToString($sha256.ComputeHash($bytes))).Replace('-', '')
+        }
+        finally {
+            $sha256.Dispose()
+        }
+        if ($Hashes -contains $digest) { return $true }
+    }
+    return $false
+}
 $forbiddenPath = '(?i)(C:\\Users\\A[d]min\\|/Users/A[d]min/)'
 $textHits = foreach ($file in Get-ChildItem -LiteralPath $PackageRoot -Recurse -Force -File) {
     $relative = $file.FullName.Substring($PackageRoot.Length + 1).Replace('\', '/')
@@ -338,19 +357,8 @@ $identifierHits = foreach ($file in Get-ChildItem -LiteralPath $PackageRoot -Rec
     $lineNumber = 0
     foreach ($line in [System.IO.File]::ReadAllLines($file.FullName)) {
         $lineNumber++
-        foreach ($match in [regex]::Matches($line, '(?i)(?<![0-9a-f])[0-9a-f]{16,64}(?![0-9a-f])')) {
-            $candidate = $match.Value.ToUpperInvariant()
-            $bytes = [System.Text.Encoding]::ASCII.GetBytes($candidate)
-            $sha256 = [System.Security.Cryptography.SHA256]::Create()
-            try {
-                $digest = ([System.BitConverter]::ToString($sha256.ComputeHash($bytes))).Replace('-', '')
-            }
-            finally {
-                $sha256.Dispose()
-            }
-            if ($forbiddenIdentifierSha256 -contains $digest) {
-                "{0}:{1}: private serial-like identifier" -f $relative, $lineNumber
-            }
+        if (Test-ForbiddenIdentifier -Text $line -Hashes $forbiddenIdentifierSha256) {
+            "{0}:{1}: private serial-like identifier" -f $relative, $lineNumber
         }
     }
 }
@@ -404,7 +412,9 @@ foreach ($image in $manifest.images) {
         throw "Release image hash/size mismatch: $($image.file)"
     }
     $binaryText = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes($path))
-    if ($binaryText -match $forbiddenText -or $binaryText -match '/mnt/[a-z]/Users/|/tmp/ub3-public-') {
+    if ($binaryText -match $forbiddenPath -or
+        $binaryText -match '/mnt/[a-z]/Users/|/tmp/ub3-public-' -or
+        (Test-ForbiddenIdentifier -Text $binaryText -Hashes $forbiddenIdentifierSha256)) {
         throw "Private build marker in release image: $($image.file)"
     }
 }
