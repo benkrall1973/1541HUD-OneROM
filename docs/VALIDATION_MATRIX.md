@@ -1,8 +1,9 @@
 # Validation matrix and support boundary
 
 This table distinguishes what this repository documents as verified from what
-remains a builder responsibility. "Verified" means tested in the documented
-Fire-24G / 1541 long-board installation. Other board revisions, cables, ROM
+remains a builder responsibility. "Verified" means tested in the documented Fire-24G / 1541 installation. The
+owner identifies the tested drive's PCB as No. 1540050 Rev C (W-1894HB). This
+report covers that tested unit only; other drive-board revisions, cables, ROM
 sets and modifications require their own qualification.
 
 | Area | Status | Boundary |
