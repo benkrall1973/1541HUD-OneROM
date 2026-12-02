@@ -64,5 +64,6 @@ the original design but changes the memory/ROM implementation and documents
 1541-II installation details. Matching the `$8000-$9FFF` address range alone
 does not prove electrical, firmware, or longboard compatibility. Experimental
 RAMBoard ][ patched drive-ROM images were tried with this project and failed;
-they are not included or supported here. This does not change the documented
-S-JiffyDOS RAMBoard requirement described above.
+they are not included or supported here. The failed test does not establish
+whether JiffyDOS can coexist with the parallel cable. This does not change the
+documented S-JiffyDOS RAMBoard requirement described above.
