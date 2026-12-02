@@ -12,7 +12,6 @@ telemetry with direct Control-board actions, so it can show what the drive is
 doing while giving you a place to change its supported settings. The Monitor
 is optional: ROM serving and Control functions run on UB3 without UB4.
 
-> **Buy a RAMBoard:** [ProtoVision's 1541/1571 RAMBoard product page](https://www.protovision.games/shop/product_info.php?products_id=198). Check the listing for the model, current availability, and installation notes that match your drive; the 1541C installation can be difficult.
 
 > **USB power and saved IEC address:** USB host +5 V at the Fire-24G USB port
 > is a normal way to power UB3; that voltage alone is not a fault or a hazard
@@ -120,6 +119,25 @@ for fast DOS features; a drive ROM and a C64 KERNAL are separate things.
 | **SpeedDOS** | English SpeedDOS+ KERNAL | Parallel cable for fast transfer. IEC works with the parallel fast path disabled. |
 | **DolphinDOS 2.0** | DolphinDOS 2.0 KERNAL | Parallel cable and compatible drive-side RAM for its fast path. |
 
+### RAMBoard requirements and uses
+
+The documented **S-JiffyDOS 1541** profile requires a drive-side RAM expansion
+that exposes 8 KiB at `$8000–$9FFF`; this project targets the original CLD
+RAMBoard. The **DolphinDOS 2.0 parallel fast path** also needs compatible
+drive-side RAM and a parallel cable. Standard DOS and JiffyDOS serial operation
+do not require a RAMBoard.
+
+A RAMBoard also enables RAM-aware copier features. **Maverick 5.04's RAMBoard
+Nybbler** requires 8 KiB of drive RAM and can read and write whole tracks; see
+the [Maverick manual](https://www.c64copyprotection.com/wp-content/uploads/2013/02/The_Maverick_V5_Manual.pdf#page=12)
+and [Maverick 5.04 on CSDb](https://csdb.dk/release/?id=18107).
+
+For a finished board, see [ProtoVision's 1541/1571 RAMBoard listing](https://www.protovision.games/shop/product_info.php?products_id=198).
+Choose a version for your exact drive and check current availability and
+installation requirements before ordering; installation in a 1541C can be
+difficult.
+
+
 The r21 image starts with **DOS 2.6 Original** and IEC address **8**. It omits
 JiffyDOS and S-JiffyDOS. It has been flashed and tested in a drive: the owner
 confirmed Commodore DOS, SpeedDOS, DolphinDOS 2.0, parallel cable operation,
@@ -146,10 +164,8 @@ not provide this drive-side RAM. The documented S-JiffyDOS setup targets the
 original CLD RAMBoard design. The
 [original schematic](https://web.archive.org/web/20240522013822/http://d81.de/CLD-RAMBOard/RAMBOard-41.shtml)
 and [installation manual](roms/ramboard/original-cld/RAMBOard-1541-Installation-1.1.pdf)
-are preserved for reference, and a [retailer listing](https://www.protovision.games/shop/product_info.php?products_id=198)
-separates 1541/1541C and 1541-II variants. Check the listed
-model, availability, and compatibility with your exact drive before buying;
-the installation can require invasive board work. RAMBoard ][ is a separate
+are preserved for reference. See [RAMBoard requirements and uses](#ramboard-requirements-and-uses)
+for the drive-RAM requirements and purchase options. RAMBoard ][ is a separate
 1541-II-oriented design and is not assumed compatible. Software that writes
 to `$8000–$9FFF` while S-JiffyDOS is active can corrupt its running code. See
 the [JiffyDOS](roms/jiffydos/README.md), [S-JiffyDOS](roms/s-jiffydos/README.md),
