@@ -53,12 +53,10 @@ copying the manual into this repository. Do not put licensed inputs, derived
 ROM pages, hashes of private payloads, or completed manifests in public Git.
 
 The [DolphinDOS 2 source repository](https://github.com/donnchawp/DolphinDOS2)
-contains separate drive and C64-side source/build instructions. The
-[RAMBoard ][ project](https://github.com/ytmytm/1541-RAMBOardII) documents a
-JiffyDOS RAM-cache patch, but its board and base-ROM assumptions must be
-checked against the original CLD RAMBoard and the longboard before anyone uses
-that patch here. It is a research reference, not yet this project's verified
-build recipe.
+contains separate drive and C64-side source/build instructions. Experimental
+RAMBoard ][ patched drive-ROM images were tried with this project and failed;
+they are not included, supported, or a recipe for using JiffyDOS with the
+parallel cable.
 
 ## Folder index
 
