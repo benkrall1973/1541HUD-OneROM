@@ -55,8 +55,8 @@ ROM pages, hashes of private payloads, or completed manifests in public Git.
 The [DolphinDOS 2 source repository](https://github.com/donnchawp/DolphinDOS2)
 contains separate drive and C64-side source/build instructions. Experimental
 RAMBoard ][ patched drive-ROM images were tried with this project and failed;
-they are not included, supported, or a recipe for using JiffyDOS with the
-parallel cable.
+they are not included or supported here. The failed test does not establish
+whether JiffyDOS can coexist with the parallel cable.
 
 ## Folder index
 
