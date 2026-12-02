@@ -61,7 +61,8 @@ overwrite the running code and corrupt the DOS.** See
 
 The [RAMBoard ][ project](https://github.com/ytmytm/1541-RAMBOardII) follows
 the original design but changes the memory/ROM implementation and documents
-1541-II installation details. Its source is useful research, but matching the
-`$8000-$9FFF` address range alone does not prove electrical, firmware, or
-longboard compatibility. The public OneROM project has not qualified its
-JiffyDOS cache patch on the original CLD board.
+1541-II installation details. Matching the `$8000-$9FFF` address range alone
+does not prove electrical, firmware, or longboard compatibility. Experimental
+RAMBoard ][ patched drive-ROM images were tried with this project and failed;
+they are not included or supported here. This does not change the documented
+S-JiffyDOS RAMBoard requirement described above.
