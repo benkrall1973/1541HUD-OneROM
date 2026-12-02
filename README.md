@@ -12,6 +12,8 @@ telemetry with direct Control-board actions, so it can show what the drive is
 doing while giving you a place to change its supported settings. The Monitor
 is optional: ROM serving and Control functions run on UB3 without UB4.
 
+> **Buy a RAMBoard:** [ProtoVision's 1541/1571 RAMBoard product page](https://www.protovision.games/shop/product_info.php?products_id=198). Check the listing for the model, current availability, and installation notes that match your drive; the 1541C installation can be difficult.
+
 > **USB power and saved IEC address:** USB host +5 V at the Fire-24G USB port
 > is a normal way to power UB3; that voltage alone is not a fault or a hazard
 > to the 1541. It can, however, keep UB3 powered while the drive is switched
