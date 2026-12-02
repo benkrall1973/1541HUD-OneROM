@@ -33,6 +33,7 @@ second 8 KiB matches `1541upper_sd`. For this profile, the A page is an exact
 copy of the upper/E page. The processed OneROM pages and C64 KERNAL are kept
 alongside these original inputs. These are the tested SpeedDOS+ profile
 assets.
+The project owner elects to keep the SpeedDOS+ assets publicly available, regarding them as freely available abandonware. This records the project's distribution decision; the available archive record does not provide a formal rights-holder license, and the repository MIT license does not cover these files.
 
 ## DolphinDOS 2.0
 
@@ -56,6 +57,7 @@ its exact source and redistribution terms are not established here, and its
 repository's Unlicense as covering this separate file without confirming its
 origin, and do not naively split it to replace the tested pages. DolphinDOS
 has a distinct A page; do not mirror E into A.
+The project owner elects to keep the DolphinDOS assets publicly available, regarding them as freely available abandonware. This records the project's distribution decision; it does not establish a formal rights-holder license for original ROM content, and the repository MIT license does not cover these files.
 
 ## JiffyDOS and S-JiffyDOS
 
