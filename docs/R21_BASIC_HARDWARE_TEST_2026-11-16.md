@@ -12,6 +12,10 @@ UB3 Control board and tested in the drive by the project owner.
 - IEC address control
 - Write-protect status and override
 
+The tested 1541 drive board was marked PCB No. 1540050 Rev C (W-1894HB), as
+identified by the project owner. This does not qualify other drive-board
+revisions.
+
 The image's default startup profile is DOS 2.6 Original, with IEC address 8.
 The image uses the C/A/E three-page layout and requires the documented
 74LS138 decoder wiring. The test used the existing 74LS138 setup; no wiring
