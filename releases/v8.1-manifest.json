@@ -69,7 +69,7 @@
   },
   "github_release": {
     "tag": "v8.1-fire24g-ub3-images-2026-11-16",
-    "prerelease": true,
+    "prerelease": false,
     "assets": [
       {
         "role": "UB3 stock two-ROM DOS 2.6",
