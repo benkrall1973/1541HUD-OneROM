@@ -119,6 +119,20 @@ for fast DOS features; a drive ROM and a C64 KERNAL are separate things.
 | **SpeedDOS** | English SpeedDOS+ KERNAL | Parallel cable for fast transfer. IEC works with the parallel fast path disabled. |
 | **DolphinDOS 2.0** | DolphinDOS 2.0 KERNAL | Parallel cable and compatible drive-side RAM for its fast path. |
 
+### Parallel cable adapter
+
+For SpeedDOS and DolphinDOS 2.0 parallel transfers, see Sven Petersen's
+[1541 Parallel Adapter – SpeedDOS](https://github.com/svenpetersen1965/1541-parallel-adapter-SpeedDOS).
+This simple, inexpensive adapter has been tested in our 1541 with both DOSes.
+The selected 1541-side Rev. 0 VIA adapter leaves the UB3 OneROM USB port
+accessible instead of covering it.
+
+The adapter uses separate drive-side and C64 user-port boards. Their Gerber
+archives are available here:
+
+- [1541 VIA Parallel Adapter, Rev. 0 Gerbers](https://github.com/svenpetersen1965/1541-parallel-adapter-SpeedDOS/blob/master/1541_VIA_Parallel_Adapter/Rev.%200/Gerber/VIA_PAR_Adapter_v0_gerber.zip)
+- [User Port Parallel Adapter, Rev. 0 Gerbers](https://github.com/svenpetersen1965/1541-parallel-adapter-SpeedDOS/blob/master/UserP_Parallel_Adapter/Rev.%200/Gerber/UP-PAR-Adaptor_v0a_gerber.zip)
+
 ### RAMBoard requirements and uses
 
 The documented **S-JiffyDOS 1541** profile requires a drive-side RAM expansion
