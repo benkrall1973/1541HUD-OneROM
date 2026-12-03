@@ -37,6 +37,7 @@
     }
   ],
   "windows_cli": {
+    "record_status": "Historical qualified CLI build. The current checked-in executable and its provenance are recorded in tools/windows-cli-manifest.json.",
     "name": "1541HUD Windows CLI",
     "upstream_cli": "0.6.0",
     "distribution": "hud1",
@@ -69,7 +70,7 @@
   },
   "github_release": {
     "tag": "v8.1-fire24g-ub3-images-2026-11-16",
-    "prerelease": true,
+    "prerelease": false,
     "assets": [
       {
         "role": "UB3 stock two-ROM DOS 2.6",
