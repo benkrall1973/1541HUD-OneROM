@@ -59,6 +59,15 @@ Alternatively, fully power-cycle UB3. Apply+Save stores NV2 and is intended to
 activate it through the controlled OneROM reboot path. Automatic drive
 power-off sensing is not implemented.
 
+### Mechanical cable management
+
+Provide strain relief for USB, IEC, and other leads so their weight or movement
+cannot pull on the OneROM, board headers, or drive wiring. Leave enough slack
+at each plug for service, then secure the cable to the chassis or another fixed
+point. After a cable pull or fall, inspect the connectors and wiring before
+powering up. This is a general installation precaution; a cable incident by
+itself does not establish that a board was damaged.
+
 ### Reset and write-protect rules
 
 - SEL_B is only ever driven LOW then released; it is never driven HIGH.
