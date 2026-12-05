@@ -35,9 +35,11 @@ In one C64 Fire-24-F setup running OneROM 0.8.1, the same menu image and ROM con
 
 - At 80 ns, a ROM started from the menu, but the saved selection showed a white screen on cold boot.
 - At 180 ns, the selected ROM did not start immediately from the menu, but the saved selection booted after a power cycle.
-- At 160 ns, multiple selections worked, including repeated successful cold boots. One menu handoff failed once, then the saved selection booted after a power cycle and a later menu attempt succeeded.
+- At 160 ns, multiple selections worked, including repeated successful cold boots. One menu handoff failed once, then the saved selection booted after a power cycle and a later menu attempt succeeded. In a later trial, a selection launched from the menu but failed on the first cold boot; the second cold boot succeeded.
 
 These are limited observations from one host, not a controlled compatibility result. They suggest recording immediate menu handoff and persisted cold-boot behavior separately; success in one path does not guarantee success in the other. In this setup, an occasional failed first launch was acceptable when power cycling reliably booted the saved selection. No cause for the intermittent failures was established.
+
+In the current 160 ns test round, the user reports that only one ROM has shown intermittent problems so far, and that they do not plan to use that ROM. Other tested selections have worked. This is a limited, setup-specific report rather than a general reliability guarantee.
 
 The same C64 also showed a white screen with its original ROMs installed when an IEC cable remained attached to the C64 while the Ultimate1541 at the other end was disconnected. Removing the cable allowed startup. Treat this as a setup-specific troubleshooting observation, not evidence of a OneROM or CPU fault.
 
