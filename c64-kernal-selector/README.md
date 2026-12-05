@@ -43,6 +43,8 @@ In the current 160 ns test round, the user reports that only one ROM has shown i
 
 The same C64 also showed a white screen with its original ROMs installed when an IEC cable remained attached to the C64 while the Ultimate1541 at the other end was disconnected. Removing the cable allowed startup. Treat this as a setup-specific troubleshooting observation, not evidence of a OneROM or CPU fault.
 
+After the Ultimate1541 was removed from the C64, the selector menu was also reported to appear on every power cycle without C= held; the behavior later stopped, with no image change reported in between. The cable state and number of cycles were not recorded, so the cause is unknown. This does not indicate that the tested image intentionally forces the menu.
+
 ## ROM payloads and sharing
 
 Use ROMs you are licensed to use and follow their own redistribution terms. The public ROM catalog already documents stock, SpeedDOS+, and DolphinDOS assets and their provenance limits. The private Fire-24-F image contains user-supplied licensed or derived ROMs and is not included here. In particular, JiffyDOS, S-JiffyDOS, PiffyDOS, JaffyDOS, and DolffyDOS binaries are excluded. The public repository contains preparation notes and, where appropriate, source/patch material that still requires the user's own licensed input.
