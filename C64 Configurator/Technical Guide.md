@@ -2,17 +2,16 @@
 
 ## Release and validation status
 
-The tracked public baseline is **1541 OneROM Selector R20 V1.4.31**. The
+The tracked public baseline is **1541 OneROM Selector R20 V1.4.33**. The
 source and PRG are recorded in
 [`manifest.json`](manifest.json),
 and the repository build wrapper reproduces the PRG byte-for-byte.
 
-The owner previously reported that the V1.4.24 service scan displayed all six
-programmed ROM sets. V1.4.31 retains that scan and service-start sequence.
-The final V1.4.31 menu redraw changes have not been separately confirmed on a
-C64 in the project record. Treat build reproducibility and hardware
-qualification as separate evidence; record a new hardware result before
-claiming the exact V1.4.31 interface is fully qualified.
+The owner reports that the full V1.4.33 hardware test passed and that the
+configurator improvements are working. A concise test record is in
+[docs/C64_CONFIGURATOR_R20_V1.4.33_TEST.md](../docs/C64_CONFIGURATOR_R20_V1.4.33_TEST.md);
+per-step logs and hardware identifiers were not supplied. The reproducible
+build check and hardware qualification are recorded separately.
 
 ## What the program does
 
@@ -28,7 +27,7 @@ OneROM firmware image and its wiring.
 
 ## Compatibility and limits
 
-- The program identifies itself as **R20 V1.4.31**, **OneROM FW V0.8.1**, and
+- The program identifies itself as **R20 V1.4.33**, **OneROM FW V0.8.1**, and
   **RBCP 0.1.2+**. Use a OneROM build that provides the expected service
   protocol and catalog records.
 - The startup path probes the OneROM service in the upper socket first, then
@@ -87,24 +86,30 @@ not save it.
 
 ## IEC address screen
 
-The screen separately shows the active IEC address and saved boot address. The
-available choices are rendered as `[08]`, `[09]`, `[10]`, and `[11]` where
-supported by wiring.
+The screen separately shows the active IEC address and saved boot address, with
+a blank line between the saved boot address and the temporary input. The typed
+value appears inside brackets as `[??]`; one-digit values are zero-padded. The
+boot choices are rendered as `[08]`, `[09]`, `[10]`, and `[11]` where wiring
+supports them.
 
 | Key | Action |
 | --- | --- |
-| Up / Down | Select an address from 8 through 11. |
-| 8 / 9 | Select address 8 or 9 directly. |
-| 1 then 0 / 1 | Select address 10 or 11. |
-| S | Save the selected boot address to NV2, read it back, and verify it. |
-| C | Apply the selected address temporarily after a Yes/No confirmation. |
+| Up / Down | Select the saved boot address from 8 through 11. |
+| Type 4–30 | Enter a temporary IEC address in the bracketed field; one-digit values display with a leading zero. Press Delete to edit. |
+| S | Save the selected boot address to NV2, read it back, and verify it. A centered `SAVING...` message appears while the operation runs. |
+| C | Apply the typed temporary address after a Yes/No confirmation. This does not save it. |
 | R | Return to ROM selection. |
 | Q | Quit. |
 
 Temporary Apply changes the active address through the OneROM service without
-changing the saved boot address. Save is the persistent boot choice. The menu
-displays “Availability depends on wiring” because address decoding is a
-hardware property; the selector cannot make an unwired address respond.
+changing the saved boot address in NV2. The temporary address remains active
+until the drive resets. The configurator checks that the current address is
+responding and the requested address is unused before applying it. Device
+addresses 0–3 are reserved by the C64 KERNAL, and 31 is an IEC control command,
+so the temporary field accepts 4–30. The vertical list remains dedicated to
+the persistent 8–11 boot address. Saving an unchanged boot address reports
+`NO CHANGES TO SAVE` without writing NV2. The IEC page lists `UP/DOWN` beside
+the boot-address prompt and centers the two command-help lines.
 
 ## Build and artifact verification
 
@@ -125,10 +130,10 @@ so a Windows checkout with CRLF line endings produces the same manifest values.
 
 The public package includes:
 
-- [ASCII BASIC source](source/C64-OneROM-Configurator-r20-V1.4.31.bas)
+- [ASCII BASIC source](source/C64-OneROM-Configurator-r20-V1.4.33.bas)
 - [Tokenizer](source/scripts/tokenize_basic_v2.py)
 - [Build wrapper](Build-C64-OneROM-Configurator.ps1)
-- [V1.4.31 PRG](releases/C64-OneROM-Configurator-r20-V1.4.31.PRG)
+- [V1.4.33 PRG](releases/C64-OneROM-Configurator-r20-V1.4.33.PRG)
 - [SHA-256 and size manifest](manifest.json)
 
 ## Troubleshooting

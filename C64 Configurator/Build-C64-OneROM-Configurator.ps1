@@ -5,11 +5,11 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$source = Join-Path $root 'source/C64-OneROM-Configurator-r20-V1.4.31.bas'
+$source = Join-Path $root 'source/C64-OneROM-Configurator-r20-V1.4.33.bas'
 $tokenizer = Join-Path $root 'source/scripts/tokenize_basic_v2.py'
-$releasedPrg = Join-Path $root 'releases/C64-OneROM-Configurator-r20-V1.4.31.PRG'
+$releasedPrg = Join-Path $root 'releases/C64-OneROM-Configurator-r20-V1.4.33.PRG'
 $buildDirectory = Join-Path $root 'build'
-$builtPrg = Join-Path $buildDirectory 'C64-OneROM-Configurator-r20-V1.4.31.PRG'
+$builtPrg = Join-Path $buildDirectory 'C64-OneROM-Configurator-r20-V1.4.33.PRG'
 $manifestPath = Join-Path $root 'manifest.json'
 
 function Get-LfTextSha256 {
@@ -59,4 +59,4 @@ foreach ($check in @(@{ Path = $source; Bytes = $manifest.source.bytes }, @{ Pat
 if ((Get-Item -LiteralPath $builtPrg).Length -ne $manifest.program.bytes) {
     throw 'Rebuilt PRG size does not match manifest.json.'
 }
-Write-Host "PASS: rebuilt PRG matches the published V1.4.31 artifact ($($manifest.program.sha256))."
+Write-Host "PASS: rebuilt PRG matches the published V1.4.33 artifact ($($manifest.program.sha256))."

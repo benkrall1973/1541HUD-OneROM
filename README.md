@@ -99,12 +99,13 @@ The public repository includes the MIT-licensed [C64 OneROM KERNAL selector sour
 
 ### C64 OneROM configurator
 
-The repository also includes the **1541 OneROM Selector R20 V1.4.31** for
+The repository also includes the **1541 OneROM Selector R20 V1.4.33** for
 selecting a catalogued drive-ROM profile and IEC address from a Commodore 64.
 Its BASIC source, tokenizer, reproducible build wrapper, PRG, checksums, and
-technical guide are in [the configurator package](<C64 Configurator/README.md>).
-The V1.4.31 PRG rebuilds byte-for-byte from the tracked source; its final
-screen interaction has not yet been separately confirmed on hardware.
+documentation are in [the configurator package](<C64 Configurator/README.md>).
+The owner reports that the full V1.4.33 hardware test passed. See the
+[release notes](<C64 Configurator/CHANGELOG.md>) and
+[test record](<docs/C64_CONFIGURATOR_R20_V1.4.33_TEST.md>).
 
 ## Drive ROMs you can use
 

@@ -1,10 +1,12 @@
 # C64 OneROM Configurator
 
-This folder contains the V1.4.31 public baseline for the Commodore 64 BASIC
+This folder contains the V1.4.33 public baseline for the Commodore 64 BASIC
 OneROM selector, its ASCII BASIC source, the small Python tokenizer used to
 produce the PRG, and the reproducible release artifact. The utility reads the
 catalog already installed on OneROM; it does not contain or install drive-ROM
 images.
+
+See the [change log](CHANGELOG.md) for release changes and hardware validation.
 
 See the full [technical guide](<Technical Guide.md>) for
 startup, controls, socket discovery, IEC address behavior, compatibility,

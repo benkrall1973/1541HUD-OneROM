@@ -147,9 +147,9 @@ $required = @(
     'C64 Configurator/README.md',
     'C64 Configurator/Build-C64-OneROM-Configurator.ps1',
     'C64 Configurator/manifest.json',
-    'C64 Configurator/source/C64-OneROM-Configurator-r20-V1.4.31.bas',
+    'C64 Configurator/source/C64-OneROM-Configurator-r20-V1.4.33.bas',
     'C64 Configurator/source/scripts/tokenize_basic_v2.py',
-    'C64 Configurator/releases/C64-OneROM-Configurator-r20-V1.4.31.PRG',
+    'C64 Configurator/releases/C64-OneROM-Configurator-r20-V1.4.33.PRG',
     'c64-kernal-selector/README.md',
     'c64-kernal-selector/c64_bootloader.bin',
     'c64-kernal-selector/source/LICENSE',
@@ -370,9 +370,9 @@ if ($textHits -or $identifierHits) {
 $configuratorManifestPath = Join-Path $PackageRoot 'C64 Configurator/manifest.json'
 $configurator = Get-Content -LiteralPath $configuratorManifestPath -Raw | ConvertFrom-Json
 $configuratorArtifacts = @(
-    @{ Record = $configurator.source; ExpectedPath = 'source/C64-OneROM-Configurator-r20-V1.4.31.bas' },
+    @{ Record = $configurator.source; ExpectedPath = 'source/C64-OneROM-Configurator-r20-V1.4.33.bas' },
     @{ Record = $configurator.tokenizer; ExpectedPath = 'source/scripts/tokenize_basic_v2.py' },
-    @{ Record = $configurator.program; ExpectedPath = 'releases/C64-OneROM-Configurator-r20-V1.4.31.PRG' }
+    @{ Record = $configurator.program; ExpectedPath = 'releases/C64-OneROM-Configurator-r20-V1.4.33.PRG' }
 )
 foreach ($artifact in $configuratorArtifacts) {
     if ($artifact.Record.file -ne $artifact.ExpectedPath) {
@@ -390,7 +390,7 @@ foreach ($artifact in $configuratorArtifacts) {
 $configuratorBuildDirectory = Join-Path $PackageRoot 'C64 Configurator/build'
 if (Test-Path -LiteralPath $configuratorBuildDirectory) {
     $buildFiles = @(Get-ChildItem -LiteralPath $configuratorBuildDirectory -Recurse -Force -File)
-    $expectedBuildFile = 'C64-OneROM-Configurator-r20-V1.4.31.PRG'
+    $expectedBuildFile = 'C64-OneROM-Configurator-r20-V1.4.33.PRG'
     $unexpectedBuildFiles = @($buildFiles | Where-Object { $_.FullName.Substring($configuratorBuildDirectory.Length + 1) -ne $expectedBuildFile })
     if ($unexpectedBuildFiles.Count -gt 0) {
         throw "Unexpected file(s) under the configurator build directory:`n$($unexpectedBuildFiles.FullName -join "`n")"
