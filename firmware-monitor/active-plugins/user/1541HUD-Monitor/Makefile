@@ -8,7 +8,7 @@ PATCH_VERSION := 1
 BUILD_VERSION := 32
 # Keep this relative for the native Windows GNU Make path; an absolute C:/
 # prefix is parsed as Make syntax in generated object prerequisites.
-ONEROM_ROOT ?= ../../../.work/official-v0.8.1/one-rom-v0.8.1
+ONEROM_ROOT ?= ../../../.work/official-v0.8.2/one-rom-v0.8.2
 ORA_DIR := $(ONEROM_ROOT)/firmware/ora
 BUILD_DIR := build
 PLUGIN_PREFIX := 1541-OneROM-1541HUD-Monitor-v$(MAJOR_VERSION).$(MINOR_VERSION).$(PATCH_VERSION).$(BUILD_VERSION)

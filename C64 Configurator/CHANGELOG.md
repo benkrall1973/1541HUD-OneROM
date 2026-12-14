@@ -1,5 +1,11 @@
 # C64 OneROM Configurator Change Log
 
+## R20 V1.4.34 — 2026-12-13
+
+- Updated the startup title to identify OneROM firmware v0.8.2 and bumped the
+  configurator version to V1.4.34. No selection or IEC behavior changed; the
+  V1.4.33 hardware-tested behavior is retained.
+
 ## R20 V1.4.33 — 2026-12-07
 
 - Added temporary IEC address entry from 4 through 30. The typed value is shown

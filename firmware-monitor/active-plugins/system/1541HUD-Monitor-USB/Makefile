@@ -9,20 +9,20 @@ OBJDUMP := $(if $(TOOLCHAIN),$(TOOLCHAIN)/arm-none-eabi-objdump,arm-none-eabi-ob
 
 MAJOR_VERSION := 0
 MINOR_VERSION := 8
-PATCH_VERSION := 1
-BUILD_VERSION := 5
-WORK_BUILD := 5
+PATCH_VERSION := 2
+BUILD_VERSION := 1
+WORK_BUILD := 1
 
 
 # GNU ld 2.39+ warns about the flat plugin's deliberate RWX load segment.
 # The qualified GNU Arm 15.3.Rel1 linker understands the suppression; without
 # it --fatal-warnings converts the intentional layout into a failed build.
-ONEROM_ROOT ?= ../../../.work/official-v0.8.1/one-rom-v0.8.1
+ONEROM_ROOT ?= ../../../.work/official-v0.8.2/one-rom-v0.8.2
 ORA_DIR := $(ONEROM_ROOT)/firmware/ora
 ORA_INCLUDE := -I$(ORA_DIR)
 PLUGIN_INCLUDE := -I.
 
-# Use the dependency checkouts made by the official v0.8.1 USB plugin.  The
+# Use the dependency checkouts made by the official v0.8.2 USB plugin.  The
 # official plugin owns their pinned revisions and clones them on its first
 # build; sharing those directories prevents this Control fork from silently
 # selecting a different USB stack.

@@ -25,7 +25,7 @@ two-page setup.
 
 | Signal | GPIO | Connect to | Notes |
 | --- | ---: | --- | --- |
-| `SEL_A` | 26 | Existing J1 IEC address-control wire | LOW selects device 8; released selects device 9. |
+| `SEL_A` | 26 | Existing J1 IEC address-control wire | LOW selects device 8; HIGH selects device 9 on the modified Fire-24G SEL_A path. |
 | `SEL_B` | 27 | C46 positive / CR7 anode through **1 kOhm** | Active-low reset. Never connect directly to UC4 pin 40. |
 | `SEL_C` | 25 | KSC2383YTA transistor base through **5.1 kOhm** | Optional write-protect override. |
 | `SEL_D` | 24 | P6 pin 12 through **22 kOhm** | Optional write-protect sense; add another 22 kOhm from SEL_D to ground. |

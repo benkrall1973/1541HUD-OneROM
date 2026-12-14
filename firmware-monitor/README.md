@@ -4,18 +4,22 @@ The UB4 Monitor passively captures 1541 activity for 1541HUD. It does not
 serve ROMs, reset the drive, or control write protection. Keep its image,
 plugins, and wiring separate from UB3 Control.
 
-## Current public image
+## v8.2 image and flash record
 
+- Core firmware: **0.8.2** (passive UB4 overlay)
 - Monitor user plugin: **0.8.1.32**
-- Monitor USB system plugin: **0.8.1.5**
-- Fire-24G UB4 image: [`releases/onerom-1541HUD-Monitor-UB4-fire-24-g-v0.8.1.32.bin`](../releases/onerom-1541HUD-Monitor-UB4-fire-24-g-v0.8.1.32.bin)
-- Image size and SHA-256: [`releases/v8.1-manifest.json`](../releases/v8.1-manifest.json)
-- User-confirmed drive behavior: LED control during reads and policy persistence after a full power cycle. See the [retest record](../docs/UB4_MONITOR_08132_LED_RETEST.md).
+- Monitor USB system plugin: **0.8.2.1**, rebuilt for v0.8.2 picobootx
+- Image: `releases/v8.2/candidates/onerom-1541HUD-Monitor-UB4-fire-24-g-v0.8.2.bin`
+- Size: 229,376 bytes; SHA-256: `cbdb29fbe26a288920a89e6cb31bb5fdf0320948bdb4d04ce6474061b8a9a648`
+- Flashed to the UB4 Monitor, Fire-24G serial `77920CCCA13D0FC9`, on 2026-12-13. Flash verification passed.
+- Post-flash inspection: OneROM v0.8.2 Running; Monitor USB 0.8.2.1; Monitor user plugin 0.8.1.32; slot 0 in standby.
+- Owner reports the Monitor is providing all expected feedback on 2026-12-13.
+- Specific LED-persistence and power-cycle outcomes were not separately recorded.
 
 ## Build and wire
 
 From the repository root in WSL/Linux, build a fresh candidate with the
-[Monitor build wrapper](Build-Monitor-Fire24G-V0.8.1.sh). It applies the
+[Monitor v8.2 build wrapper](Build-Monitor-Fire24G-V0.8.2.sh). It applies the
 passive core overlay and composes both plugins with the checked-in Monitor
 inputs. A new build is a candidate until flashed and checked on hardware.
 

@@ -112,8 +112,14 @@ $required = @(
     'overlays/host-dependencies-v0.8.1.json',
     'consolidation/scripts/Build-Control-V8.1-Clean.ps1',
     'consolidation/scripts/build-control-v0.8.1.sh',
+    'consolidation/scripts/Build-Control-V8.2-Clean.ps1',
+    'consolidation/scripts/Build-Control-V8.2-Clean.cmd',
+    'consolidation/scripts/build-control-v0.8.2.sh',
     'firmware-monitor/Build-Monitor-Fire24G-V0.8.1.ps1',
     'firmware-monitor/Build-Monitor-Fire24G-V0.8.1.sh',
+    'firmware-monitor/Build-Monitor-Fire24G-V0.8.2.ps1',
+    'firmware-monitor/Build-Monitor-Fire24G-V0.8.2.sh',
+    'firmware-monitor/COMPOSE_UB4_MONITOR_FIRE24G_V082.json',
     'firmware-monitor/COMPOSE_UB4_MONITOR_FIRE24G_V081.json',
     'firmware-monitor/inputs/1541-OneROM-Bootloader-Universal-v1.1.0.bin',
     'firmware-monitor/inputs/1541-c000.325302-01.bin',
@@ -147,9 +153,28 @@ $required = @(
     'C64 Configurator/README.md',
     'C64 Configurator/Build-C64-OneROM-Configurator.ps1',
     'C64 Configurator/manifest.json',
-    'C64 Configurator/source/C64-OneROM-Configurator-r20-V1.4.33.bas',
+    'C64 Configurator/source/C64-OneROM-Configurator-r20-V1.4.34.bas',
     'C64 Configurator/source/scripts/tokenize_basic_v2.py',
-    'C64 Configurator/releases/C64-OneROM-Configurator-r20-V1.4.33.PRG',
+    'C64 Configurator/releases/C64-OneROM-Configurator-r20-V1.4.34.PRG',
+    'docs/C64_PUBLIC_MENU_V0.8.2.md',
+    'roms/configs/C64-Fire24F-Public-DOS-Menu-v0.8.2.json',
+    'tools/maintenance/Build-C64-Public-Menu-V0.8.2.ps1',
+    'releases/onerom-C64-Fire-24-F-public-dos-menu-v0.8.2.bin',
+    'releases/v8.2-candidate-manifest.json',
+    'releases/stock-2rom-v0.8.2-compose.json',
+    'source/one-rom-v0.8.2/Makefile',
+    'source/one-rom-v0.8.2/firmware/Makefile',
+    'source/one-rom-v0.8.2/plugins/system/usb/Makefile',
+    'source/one-rom-v0.8.2/1541HUD-SOURCE.json',
+    'docs/FIRE24G_V82_PORT_STATUS.md',
+    'firmware-control/active-plugins/system/1541HUD-USB-v0.8.2/Makefile',
+    'firmware-control/active-plugins/user/1541HUD-Host-Control-v0.8.2/Makefile',
+    'firmware-monitor/active-plugins/system/1541HUD-Monitor-USB/Makefile',
+    'firmware-monitor/active-plugins/user/1541HUD-Monitor/Makefile',
+    'firmware-control/releases/v8.2/candidates/onerom-ub3-control-fire24g-v0.8.2.bin',
+    'firmware-monitor/releases/v8.2/candidates/onerom-1541HUD-Monitor-UB4-fire-24-g-v0.8.2.bin',
+    'firmware-control/overlays/otp-output-init-v0.8.2.patch',
+    'firmware-monitor/overlays/ub4-passive-v0.8.2.patch',
     'c64-kernal-selector/README.md',
     'c64-kernal-selector/c64_bootloader.bin',
     'c64-kernal-selector/source/LICENSE',
@@ -184,6 +209,20 @@ $selectorBootloaderPath = Join-Path $PackageRoot 'c64-kernal-selector/c64_bootlo
 if ((Get-Item -LiteralPath $selectorBootloaderPath).Length -ne 8192 -or
     (Get-Sha256Hex -Path $selectorBootloaderPath) -ne 'D379079AED4AB1D4AE26C86C50572FDE06FF54B60F44CD1F2149BC3C7418DE9C') {
     throw 'C64 selector bootloader component size or SHA-256 is inconsistent.'
+}
+$publicC64ImagePath = Join-Path $PackageRoot 'releases/onerom-C64-Fire-24-F-public-dos-menu-v0.8.2.bin'
+if ((Get-Item -LiteralPath $publicC64ImagePath).Length -ne 229376 -or
+    (Get-Sha256Hex -Path $publicC64ImagePath) -ne '1C28958A96E8A4E00094A0866CBEA34ED5D65A468302A5ED451B56C3FBDEFBF3') {
+    throw 'Public C64 v0.8.2 image size or SHA-256 is inconsistent.'
+}
+$v82ImageRecords = (Get-Content -Raw -LiteralPath (Join-Path $PackageRoot 'releases/v8.2-candidate-manifest.json') | ConvertFrom-Json).images
+foreach ($record in $v82ImageRecords) {
+    $imagePath = Join-Path $PackageRoot $record.file
+    if (-not (Test-Path -LiteralPath $imagePath) -or
+        (Get-Item -LiteralPath $imagePath).Length -ne $record.bytes -or
+        (Get-Sha256Hex -Path $imagePath) -ne $record.sha256.ToUpperInvariant()) {
+        throw "OneROM v0.8.2 candidate differs from its manifest: $($record.file)"
+    }
 }
 
 $hudArtifactRelative = '1541hud/releases/v0.8.0.58/1541HUD-V0.8.0.58-win-x64.exe'
@@ -262,7 +301,7 @@ $badPaths = Get-ChildItem -LiteralPath $PackageRoot -Recurse -Force -File |
         if ($relative -match '^1541hud/releases/v0\.8\.0\.58/1541HUD_V0\.8\.0\.58\.(?:build|dist|onefile-build)/') { return $false }
         # These are synthetic fixtures shipped in the pinned upstream source,
         # not commercial 1541/C64 ROM images. Keep the allowlist exact.
-        $relative -notmatch '^(source/one-rom-v0\.8\.1/images/test/(stub-(system|user)-plugin\.bin|0_63_(2048|4096|8192)\.rom|ff8192\.rom|rand_(0\.5KB|1KB|2KB|4KB|8KB|16KB|32KB|48KB|64KB|128KB|256KB|512KB|512KB_alt)\.rom|zero(3|8192)\.rom)|releases/onerom-1541HUD-Control-UB3-fire-24-g-stock-2rom-v0\.8\.1\.bin|releases/onerom-1541HUD-Control-UB3-fire-24-g-stock-2rom-apply-only-v0\.8\.1\.17\.bin|releases/onerom-1541HUD-Monitor-UB4-fire-24-g-v0\.8\.1\.32\.bin|tools/onerom-v0\.6\.0-hud1\.exe|1541hud/releases/v0\.8\.0\.58/1541HUD-V0\.8\.0\.58-win-x64\.exe|firmware-monitor/inputs/(1541-OneROM-Bootloader-Universal-v1\.1\.0|1541-c000\.325302-01)\.bin|roms/ramboard/original-cld/ramboard\.d64|C64 Configurator/releases/C64-OneROM-Configurator-r20-V1\.4\.33\.prg|C64 Configurator/build/C64-OneROM-Configurator-r20-V1\.4\.33\.prg|c64-kernal-selector/c64_bootloader\.bin)$' -and
+        $relative -notmatch '^(source/one-rom-v0\.8\.[12]/images/test/(stub-(system|user)-plugin\.bin|0_63_(2048|4096|8192)\.rom|ff8192\.rom|rand_(0\.5KB|1KB|2KB|4KB|8KB|16KB|32KB|48KB|64KB|128KB|256KB|512KB|512KB_alt)\.rom|zero(3|8192)\.rom)|releases/onerom-1541HUD-Control-UB3-fire-24-g-stock-2rom-v0\.8\.1\.bin|releases/onerom-1541HUD-Control-UB3-fire-24-g-stock-2rom-apply-only-v0\.8\.1\.17\.bin|releases/onerom-1541HUD-Monitor-UB4-fire-24-g-v0\.8\.1\.32\.bin|releases/onerom-C64-Fire-24-F-public-dos-menu-v0\.8\.2\.bin|firmware-control/releases/v8\.2/candidates/onerom-ub3-control-fire24g-v0\.8\.2\.bin|firmware-monitor/releases/v8\.2/candidates/onerom-1541HUD-Monitor-UB4-fire-24-g-v0\.8\.2\.bin|tools/onerom-v0\.6\.0-hud1\.exe|1541hud/releases/v0\.8\.0\.58/1541HUD-V0\.8\.0\.58-win-x64\.exe|firmware-monitor/inputs/(1541-OneROM-Bootloader-Universal-v1\.1\.0|1541-c000\.325302-01)\.bin|roms/ramboard/original-cld/ramboard\.d64|C64 Configurator/releases/C64-OneROM-Configurator-r20-V1\.4\.(33|34)\.prg|C64 Configurator/build/C64-OneROM-Configurator-r20-V1\.4\.(33|34)\.prg|c64-kernal-selector/c64_bootloader\.bin)$' -and
         $relative -notmatch '^roms/(stock-dos-2\.6|speeddos-plus|dolphindos-2)/.*\.(bin|rom)$' -and
         $relative -match $forbiddenPath
     }
@@ -276,6 +315,8 @@ $sourceManifestPath = Join-Path $PackageRoot 'source/one-rom-v0.8.1/1541HUD-SOUR
 $sourcePins = Get-Content -Raw -LiteralPath $sourceManifestPath | ConvertFrom-Json
 & python (Join-Path $PackageRoot 'tools/maintenance/Verify-Source-Dependencies.py') (Join-Path $PackageRoot 'source/one-rom-v0.8.1')
 if ($LASTEXITCODE -ne 0) { throw 'Checked-in supported source verification failed.' }
+& python (Join-Path $PackageRoot 'tools/maintenance/Verify-Source-Dependencies.py') (Join-Path $PackageRoot 'source/one-rom-v0.8.2')
+if ($LASTEXITCODE -ne 0) { throw 'Checked-in OneROM v0.8.2 source verification failed.' }
 $expectedCliLock = $hostPins.lock_sha256
 if ($cliRecord.PSObject.Properties.Name -contains 'source_hardening_sha256') {
     if ($cliRecord.source_hardening_sha256 -ne (Get-LfTextSha256Hex -Path $sourceManifestPath)) {
@@ -370,9 +411,9 @@ if ($textHits -or $identifierHits) {
 $configuratorManifestPath = Join-Path $PackageRoot 'C64 Configurator/manifest.json'
 $configurator = Get-Content -LiteralPath $configuratorManifestPath -Raw | ConvertFrom-Json
 $configuratorArtifacts = @(
-    @{ Record = $configurator.source; ExpectedPath = 'source/C64-OneROM-Configurator-r20-V1.4.33.bas' },
+    @{ Record = $configurator.source; ExpectedPath = 'source/C64-OneROM-Configurator-r20-V1.4.34.bas' },
     @{ Record = $configurator.tokenizer; ExpectedPath = 'source/scripts/tokenize_basic_v2.py' },
-    @{ Record = $configurator.program; ExpectedPath = 'releases/C64-OneROM-Configurator-r20-V1.4.33.PRG' }
+    @{ Record = $configurator.program; ExpectedPath = 'releases/C64-OneROM-Configurator-r20-V1.4.34.PRG' }
 )
 foreach ($artifact in $configuratorArtifacts) {
     if ($artifact.Record.file -ne $artifact.ExpectedPath) {
@@ -390,7 +431,7 @@ foreach ($artifact in $configuratorArtifacts) {
 $configuratorBuildDirectory = Join-Path $PackageRoot 'C64 Configurator/build'
 if (Test-Path -LiteralPath $configuratorBuildDirectory) {
     $buildFiles = @(Get-ChildItem -LiteralPath $configuratorBuildDirectory -Recurse -Force -File)
-    $expectedBuildFile = 'C64-OneROM-Configurator-r20-V1.4.33.PRG'
+    $expectedBuildFile = 'C64-OneROM-Configurator-r20-V1.4.34.PRG'
     $unexpectedBuildFiles = @($buildFiles | Where-Object { $_.FullName.Substring($configuratorBuildDirectory.Length + 1) -ne $expectedBuildFile })
     if ($unexpectedBuildFiles.Count -gt 0) {
         throw "Unexpected file(s) under the configurator build directory:`n$($unexpectedBuildFiles.FullName -join "`n")"

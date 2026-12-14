@@ -2,13 +2,14 @@
 
 ## Release and validation status
 
-The tracked public baseline is **1541 OneROM Selector R20 V1.4.33**. The
-source and PRG are recorded in
+The current release is **1541 OneROM Selector R20 V1.4.34**, labeled for
+OneROM firmware v0.8.2. The source and PRG are recorded in
 [`manifest.json`](manifest.json),
 and the repository build wrapper reproduces the PRG byte-for-byte.
 
-The owner reports that the full V1.4.33 hardware test passed and that the
-configurator improvements are working. A concise test record is in
+The owner reports that V1.4.33 passes the full hardware test. V1.4.34 changes
+only the startup title and version text; its behavior is unchanged. A concise
+test record for the inherited functionality is in
 [docs/C64_CONFIGURATOR_R20_V1.4.33_TEST.md](../docs/C64_CONFIGURATOR_R20_V1.4.33_TEST.md);
 per-step logs and hardware identifiers were not supplied. The reproducible
 build check and hardware qualification are recorded separately.
@@ -27,7 +28,7 @@ OneROM firmware image and its wiring.
 
 ## Compatibility and limits
 
-- The program identifies itself as **R20 V1.4.33**, **OneROM FW V0.8.1**, and
+- The program identifies itself as **R20 V1.4.34**, **OneROM FW V0.8.2**, and
   **RBCP 0.1.2+**. Use a OneROM build that provides the expected service
   protocol and catalog records.
 - The startup path probes the OneROM service in the upper socket first, then
@@ -130,10 +131,10 @@ so a Windows checkout with CRLF line endings produces the same manifest values.
 
 The public package includes:
 
-- [ASCII BASIC source](source/C64-OneROM-Configurator-r20-V1.4.33.bas)
+- [ASCII BASIC source](source/C64-OneROM-Configurator-r20-V1.4.34.bas)
 - [Tokenizer](source/scripts/tokenize_basic_v2.py)
 - [Build wrapper](Build-C64-OneROM-Configurator.ps1)
-- [V1.4.33 PRG](releases/C64-OneROM-Configurator-r20-V1.4.33.PRG)
+- [V1.4.34 PRG](releases/C64-OneROM-Configurator-r20-V1.4.34.PRG)
 - [SHA-256 and size manifest](manifest.json)
 
 ## Troubleshooting

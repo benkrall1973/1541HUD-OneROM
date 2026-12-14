@@ -11,6 +11,7 @@
 #include "usb_plugin.h"
 #include "picobootx.h"
 #include "picobootx_impl.h"
+#include "picobootx_tinyusb.h"
 #include "usb_picobootx.h"
 #include "usb_rom.h"
 #include "usb_custom_pbx.h"
@@ -19,15 +20,59 @@
 // allocate it at initialization dynamically if needed.
 static uint32_t picoboot_state_buf[PICOBOOT_STATE_SIZE / 4];
 #define picoboot_state ((pb_state_block_t *)picoboot_state_buf)
+static uint8_t write_buf[256] __attribute__((aligned(4)));
+static uint32_t picoboot_shared_buf[PICOBOOT_SHARED_SIZE / 4];
+#define picoboot_shared ((pb_shared_t *)picoboot_shared_buf)
+
+// Track progress so a host that vanishes during a bulk transfer cannot leave
+// the shared picoboot command lock held indefinitely.
+static uint32_t usb_last_activity_ms;
+static uint8_t usb_phase;
+
+static void usb_activity(void) {
+    usb_last_activity_ms = context.get_plugin_uptime_ms();
+}
 
 // Callbacks from the picoboot tinyusb vendor driver, which need to have
 // picoboot_state passed in.  They just forward to the picoboot library
 // callbacks.
 void app_picoboot_rx_cb(uint32_t available_bytes) {
+    usb_activity();
     picoboot_rx_cb(picoboot_state, available_bytes);
 }
 void app_picoboot_tx_cb(uint32_t sent_bytes) {
+    usb_activity();
     picoboot_tx_cb(picoboot_state, sent_bytes);
+}
+
+static uint32_t t_rx_available(pb_tctx_t t) { (void)t; return picoboot_tinyusb->rx_available(&picoboot_tinyusb); }
+static uint32_t t_rx_read(pb_tctx_t t, void *buf, uint32_t len) { (void)t; return picoboot_tinyusb->rx_read(&picoboot_tinyusb, buf, len); }
+static void t_rx_clear(pb_tctx_t t) { (void)t; picoboot_tinyusb->rx_clear(&picoboot_tinyusb); }
+static void t_phase(pb_tctx_t t, pb_phase_t phase) {
+    (void)t;
+    usb_phase = (uint8_t)phase;
+    usb_activity();
+    picoboot_tinyusb->phase(&picoboot_tinyusb, phase);
+}
+static uint32_t t_tx_available(pb_tctx_t t) { (void)t; return picoboot_tinyusb->tx_available(&picoboot_tinyusb); }
+static uint32_t t_tx_write(pb_tctx_t t, const void *buf, uint32_t len) { (void)t; return picoboot_tinyusb->tx_write(&picoboot_tinyusb, buf, len); }
+static void t_tx_flush(pb_tctx_t t) { (void)t; picoboot_tinyusb->tx_flush(&picoboot_tinyusb); }
+static void t_tx_clear(pb_tctx_t t) { (void)t; picoboot_tinyusb->tx_clear(&picoboot_tinyusb); }
+static bool t_tx_pending(pb_tctx_t t) { (void)t; return picoboot_tinyusb->tx_pending(&picoboot_tinyusb); }
+static bool t_send_ack(pb_tctx_t t) { (void)t; return picoboot_tinyusb->send_ack(&picoboot_tinyusb); }
+static bool t_is_stalled(pb_tctx_t t) { (void)t; return picoboot_tinyusb->is_stalled(&picoboot_tinyusb); }
+static void t_set_stalled(pb_tctx_t t, bool stalled) { (void)t; picoboot_tinyusb->set_stalled(&picoboot_tinyusb, stalled); }
+
+static const picoboot_transport_t k_usb_transport = {
+    .rx_available = t_rx_available, .rx_read = t_rx_read, .rx_clear = t_rx_clear,
+    .phase = t_phase, .tx_available = t_tx_available, .tx_write = t_tx_write,
+    .tx_flush = t_tx_flush, .tx_clear = t_tx_clear, .tx_pending = t_tx_pending,
+    .send_ack = t_send_ack, .is_stalled = t_is_stalled, .set_stalled = t_set_stalled,
+};
+static const picoboot_transport_t *const usb_transport = &k_usb_transport;
+
+void app_picoboot_reset_cb(void) {
+    picoboot_reset(picoboot_state);
 }
 
 // This callback is tud_vendor_control_xfer_cb, which is implemented by the
@@ -101,20 +146,26 @@ const picoboot_custom_ops_t *onerom_picobootx_test_ops(void) {
 static uint8_t write_buf[256] __attribute__((aligned(4)));
 
 // Initialize picoboot
-void usb_picoboot_init(uint8_t ep_out, uint8_t ep_in) {
+void usb_picoboot_init(void) {
+    picoboot_shared_init(picoboot_shared, write_buf);
     picoboot_init(
         picoboot_state,
+        &usb_transport,
+        picoboot_shared,
         &picoboot_ops,
         &onerom_picobootx_ops,
-        write_buf,
-        0,
-        ep_out,
-        ep_in, 
         &context
     );
 }
 
 void usb_picoboot_task(void) {
+    bool waiting = (usb_phase == PB_PHASE_IN) || (usb_phase == PB_PHASE_OUT);
+    if (waiting && ((context.get_plugin_uptime_ms() - usb_last_activity_ms)
+                    >= USB_PICOBOOT_IDLE_ABORT_MS)) {
+        LOG("USB: picoboot command idle for %ums, aborting", USB_PICOBOOT_IDLE_ABORT_MS);
+        picoboot_abort(picoboot_state);
+        usb_activity();
+    }
     picoboot_task(picoboot_state);
 }
 

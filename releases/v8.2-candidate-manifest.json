@@ -1,0 +1,50 @@
+{
+  "release_line": "v8.2",
+  "upstream": "00cee160b74d8c6f850b4fa749c30c182f5e318d",
+  "status": "Monitor candidate flashed/readback verified and owner-confirmed providing expected feedback; stock Control candidate not flashed",
+  "toolchain": {
+    "environment": "WSL Ubuntu 22.04",
+    "rustc": "1.99.0",
+    "cargo": "1.99.0",
+    "arm_gnu_toolchain": "15.3.Rel1"
+  },
+  "images": [
+    {
+      "role": "UB3 Control, public stock two-ROM DOS 2.6",
+      "core": "0.8.2",
+      "system_plugin": "1541HUD-USB 0.8.2.1",
+      "user_plugin": "Host-Control 0.8.2.1",
+      "composition": "releases/stock-2rom-v0.8.2-compose.json",
+      "file": "firmware-control/releases/v8.2/candidates/onerom-ub3-control-fire24g-v0.8.2.bin",
+      "bytes": 262144,
+      "sha256": "dd795cc8a1f19b3dc6c9a9de7cd933a61ed721fe1941cda4ad7f563f8ecaadd8",
+      "inspection": "OneROM CLI parsed v0.8.2 for fire-24-g with two ROM slots and both custom plugins; no errors",
+      "hardware_qualification": "not flashed"
+    },
+    {
+      "role": "UB4 passive Monitor",
+      "core": "0.8.2 with HUD1541_PASSIVE_UB4 overlay",
+      "system_plugin": "1541HUD Monitor USB 0.8.2.1",
+      "user_plugin": "1541HUD Monitor 0.8.1.32",
+      "composition": "firmware-monitor/COMPOSE_UB4_MONITOR_FIRE24G_V082.json",
+      "file": "firmware-monitor/releases/v8.2/candidates/onerom-1541HUD-Monitor-UB4-fire-24-g-v0.8.2.bin",
+      "bytes": 229376,
+      "sha256": "cbdb29fbe26a288920a89e6cb31bb5fdf0320948bdb4d04ce6474061b8a9a648",
+      "inspection": "OneROM CLI parsed v0.8.2 for fire-24-g; standby enabled at boot; no errors",
+      "hardware_qualification": "flashed and readback verified to UB4 Fire-24G serial 77920CCCA13D0FC9 on 2026-12-13; running v0.8.2 with slot 0 standby; owner reports all expected Monitor feedback; specific LED persistence and USB reconnect outcomes not separately recorded"
+    },
+    {
+      "role": "Public C64 Fire-24-F DOS menu",
+      "core": "0.8.2",
+      "system_plugin": "USB 0.3.5",
+      "user_plugin": "Host-Control 0.1.8",
+      "composition": "roms/configs/C64-Fire24F-Public-DOS-Menu-v0.8.2.json",
+      "build_script": "tools/maintenance/Build-C64-Public-Menu-V0.8.2.ps1",
+      "file": "releases/onerom-C64-Fire-24-F-public-dos-menu-v0.8.2.bin",
+      "bytes": 229376,
+      "sha256": "1c28958a96e8a4e00094a0866cbea34ed5d65a468302a5ed451b56c3fbdefbf3",
+      "inspection": "OneROM CLI parsed v0.8.2 for Fire-24-F; four slots: selector bootloader, Original, DolphinDOS 2.0, SpeedDOS+ 2.7; no JiffyDOS or S-JiffyDOS; 140 ns address monitor",
+      "hardware_qualification": "image built for public distribution; not separately flashed or hardware-tested"
+    }
+  ]
+}

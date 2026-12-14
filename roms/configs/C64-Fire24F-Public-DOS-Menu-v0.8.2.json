@@ -1,0 +1,59 @@
+{
+  "$schema": "https://images.onerom.org/configs/schema.json",
+  "version": 1,
+  "name": "C64 Fire-24-F public DOS menu v0.8.2",
+  "description": "C64 KERNAL selector with publicly catalogued ROM choices: menu, stock Original, DolphinDOS 2.0, and SpeedDOS+ 2.7. Each slot serves the KERNAL from the OneROM socket; stock BASIC and character ROMs remain on the host board.",
+  "categories": [
+    "computer",
+    "commodore",
+    "c64",
+    "rbcp"
+  ],
+  "detail": "Target: OneROM Fire-24-F in C64 KERNAL socket. Hold C= during power-up to open selector. Slot 0 is the persistent menu bootloader; normal startup serves the saved KERNAL.",
+  "chip_sets": [
+    {
+      "chips": [
+        {
+          "label": "C64 selector bootloader",
+          "file": "c64-kernal-selector/c64_bootloader.bin",
+          "type": "2364",
+          "cs1": "active_low"
+        }
+      ],
+      "type": "single"
+    },
+    {
+      "chips": [
+        {
+          "label": "Original",
+          "file": "roms/stock-dos-2.6/host-kernel/C64-KERNAL-901227-03.bin",
+          "type": "2364",
+          "cs1": "active_low"
+        }
+      ],
+      "type": "single"
+    },
+    {
+      "chips": [
+        {
+          "label": "DolphinDOS 2.0",
+          "file": "roms/dolphindos-2/host-kernel/C64-KERNAL-DolphinDOS-2.0.bin",
+          "type": "2364",
+          "cs1": "active_low"
+        }
+      ],
+      "type": "single"
+    },
+    {
+      "chips": [
+        {
+          "label": "SpeedDOS+ 2.7",
+          "file": "roms/speeddos-plus/host-kernel/C64-KERNAL-SpeedDOS-Plus-English.bin",
+          "type": "2364",
+          "cs1": "active_low"
+        }
+      ],
+      "type": "single"
+    }
+  ]
+}

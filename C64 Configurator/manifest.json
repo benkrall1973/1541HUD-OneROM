@@ -1,12 +1,12 @@
 {
   "product": "1541 OneROM Selector R20",
-  "version": "1.4.33",
-  "baseline_status": "V1.4.33 source and PRG updated; owner reports full C64 hardware test passed",
+  "version": "1.4.34",
+  "baseline_status": "V1.4.34 title/version update for OneROM v0.8.2; V1.4.33 behavior retained, owner hardware-tested",
   "license": "MIT; see repository root LICENSE",
   "source": {
-    "file": "source/C64-OneROM-Configurator-r20-V1.4.33.bas",
+    "file": "source/C64-OneROM-Configurator-r20-V1.4.34.bas",
     "bytes": 41345,
-    "sha256": "EC91FD0D64D2E0403721345A72529A5923CD0A8CD1D10200B83B2292AA502A93"
+    "sha256": "6CCBFFC09C0D520F3C52B0614A90B82F164136598B12F28C0A7FA019AF6684B6"
   },
   "tokenizer": {
     "file": "source/scripts/tokenize_basic_v2.py",
@@ -14,9 +14,9 @@
     "sha256": "F831F86FD31A35E4825F2489283BCF94950D896BE6686F2B0507F322EB4BC500"
   },
   "program": {
-    "file": "releases/C64-OneROM-Configurator-r20-V1.4.33.PRG",
+    "file": "releases/C64-OneROM-Configurator-r20-V1.4.34.PRG",
     "bytes": 30061,
-    "sha256": "605D99F41D48D64F61DB34EC3AA92F3F935E2FB2470418CE1DEDF00884D399B2"
+    "sha256": "B0A0F3D66312E1F2D355D48643034111F06F8BC752DF6B08E4FC030E2B7DB4A7"
   },
   "build": {
     "runtime": "Python 3; standard library only",

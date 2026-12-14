@@ -9,6 +9,8 @@
 *.exe
 !releases/onerom-1541HUD-Control-UB3-fire-24-g-stock-2rom-v0.8.1.bin
 !releases/onerom-1541HUD-Monitor-UB4-fire-24-g-v0.8.1.32.bin
+!firmware-monitor/releases/v8.2/candidates/onerom-1541HUD-Monitor-UB4-fire-24-g-v0.8.2.bin
+!firmware-control/releases/v8.2/candidates/onerom-ub3-control-fire24g-v0.8.2.bin
 /firmware-monitor/.work/
 /work/
 !firmware-monitor/inputs/*.bin
@@ -20,6 +22,8 @@
 1541hud/releases/v0.8.0.58/*.dist/
 1541hud/releases/v0.8.0.58/*.onefile-build/
 !C64 Configurator/releases/C64-OneROM-Configurator-r20-V1.4.33.PRG
+!C64 Configurator/releases/C64-OneROM-Configurator-r20-V1.4.34.PRG
+!releases/onerom-C64-Fire-24-F-public-dos-menu-v0.8.2.bin
 # Recreated Control core and local consolidation probes.
 /firmware-control/.work/
 /firmware-control/.tmp-*/

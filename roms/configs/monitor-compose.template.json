@@ -5,7 +5,7 @@
   "description": "ROM-free template. Supply lawful Monitor boot ROM pages under roms/private/monitor/.",
   "categories": ["drive", "firmware", "commodore"],
   "chip_sets": [
-    {"type":"single","chips":[{"description":"1541HUD Monitor USB plugin","file":"firmware-monitor/active-plugins/system/1541HUD-Monitor-USB/build/1541-OneROM-1541HUD-Monitor-USB-v0.8.1.5.bin","type":"system_plugin"}]},
+    {"type":"single","chips":[{"description":"1541HUD Monitor USB plugin","file":"firmware-monitor/active-plugins/system/1541HUD-Monitor-USB/build/1541-OneROM-1541HUD-Monitor-USB-v0.8.2.1.bin","type":"system_plugin"}]},
     {"type":"single","chips":[{"description":"1541HUD passive Monitor plugin","file":"firmware-monitor/active-plugins/user/1541HUD-Monitor/build/1541-OneROM-1541HUD-Monitor-v0.8.1.32.bin","type":"user_plugin"}]},
     {"type":"multi","chips":[
       {"label":"PRIVATE MONITOR BOOT ROM","description":"E000-FFFF page supplied by owner","file":"roms/private/monitor/e000-ffff.bin","type":"2364","cs1":"active_low"},

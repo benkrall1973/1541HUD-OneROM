@@ -1,0 +1,69 @@
+{
+    "$schema": "https://images.onerom.org/configs/schema.json",
+    "version": 1,
+    "name": "24 pin One ROM multi-ROM tests - 2332 ROM types",
+    "description": "24 pin One ROM multi-ROM tests - 2332 ROM types",
+    "categories": [],
+    "rom_sets": [
+        {
+            "type": "multi",
+            "description": "set 1 - cs1 select (active_low), cs2 ignored",
+            "roms": [
+                {
+                    "description": "1",
+                    "file": "images/test/rand_4KB.rom",
+                    "type": "2332",
+                    "cs1": "active_low",
+                    "cs2": "ignore",
+                    "allow_cs_ignore": true
+                },
+                {
+                    "description": "2",
+                    "file": "images/test/rand_8KB.rom",
+                    "type": "2332",
+                    "cs1": "active_low",
+                    "cs2": "ignore",
+                    "size_handling": "truncate"
+                },
+                {
+                    "description": "3",
+                    "file": "images/test/rand_16KB.rom",
+                    "type": "2332",
+                    "cs1": "active_low",
+                    "cs2": "ignore",
+                    "size_handling": "truncate"
+                }
+            ]
+        },
+        {
+            "type": "multi",
+            "description": "set 2 - cs1 select (active_high), cs2 ignored",
+            "roms": [
+                {
+                    "description": "1",
+                    "file": "images/test/rand_4KB.rom",
+                    "type": "2332",
+                    "cs1": "active_high",
+                    "cs2": "ignore",
+                    "allow_cs_ignore": true
+                },
+                {
+                    "description": "2",
+                    "file": "images/test/rand_8KB.rom",
+                    "type": "2332",
+                    "cs1": "active_high",
+                    "cs2": "ignore",
+                    "size_handling": "truncate"
+                },
+                {
+                    "description": "3",
+                    "file": "images/test/rand_16KB.rom",
+                    "type": "2332",
+                    "cs1": "active_high",
+                    "cs2": "ignore",
+                    "size_handling": "truncate"
+                }
+            ]
+        }
+    ]
+}

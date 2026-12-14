@@ -1,5 +1,9 @@
 # Build the UB3 Control firmware
 
+For the current v0.8.2 source port and Control build command, use the
+[v8.2 port status](FIRE24G_V82_PORT_STATUS.md). This guide's build details and
+tested artifacts describe the previous v8.1 line.
+
 This guide builds a flashable UB3 Control image from a fresh checkout. If you
 only want to use the supplied image, skip this and follow
 [Flash a release image](PUBLIC_FIRE24G_RELEASES.md).

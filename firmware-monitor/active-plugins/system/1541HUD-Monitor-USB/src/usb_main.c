@@ -65,7 +65,7 @@ const ora_plugin_header_t ora_plugin_header = {
                    ORA_PROPERTY1_EXCLUSIVE_SERIAL_IN,
     .min_fw_major_version = 0,
     .min_fw_minor_version = 8,
-    .min_fw_patch_version = 1,
+    .min_fw_patch_version = 2,
     .usb_controller_dpram_size = CFG_TUD_RP2040_DPRAM_SIZE,
 #if defined(ORA_HOST_TEST)
     // A host build's addresses don't fit the field and nothing reads it.
@@ -260,7 +260,7 @@ void usb_init(ora_lookup_fn_t ora_lookup_fn, uint8_t entry_flags) {
     // functions we provide.
     setup_usb();
 
-    usb_picoboot_init(EPNUM_VENDOR_OUT, EPNUM_VENDOR_IN);
+    usb_picoboot_init();
 
     tusb_rhport_init_t dev_init = {
         .role = TUSB_ROLE_DEVICE,

@@ -93,17 +93,22 @@ Control and Monitor firmware images are different board roles and are not
 interchangeable. See the [validation matrix](docs/VALIDATION_MATRIX.md) for
 what has been exercised on hardware and the boundaries of that evidence.
 
+### C64 public menu image
+
+The public repository includes a [Fire-24-F C64 menu image for OneROM v0.8.2](docs/C64_PUBLIC_MENU_V0.8.2.md), built from the public ROM library. It offers the stock Original, DolphinDOS 2.0, and SpeedDOS+ 2.7 KERNALs; it contains no JiffyDOS or S-JiffyDOS. The MIT-licensed [selector source and bootloader](c64-kernal-selector/README.md) remain available with the reproducible image build recipe.
+
 ### C64 KERNAL selector bootloader
 
-The public repository includes the MIT-licensed [C64 OneROM KERNAL selector source, compiled bootloader, and Fire-24-F build notes](c64-kernal-selector/README.md). The package contains no C64 ROM payloads. It documents the required 140 ns address-monitor build option and the boundary between a bootloader component and a complete board image.
+The selector source documents the required 140 ns address-monitor setting and C= startup behavior. The C64 public menu image embeds this bootloader with its public KERNAL choices.
 
 ### C64 OneROM configurator
 
-The repository also includes the **1541 OneROM Selector R20 V1.4.33** for
+The repository also includes the **1541 OneROM Selector R20 V1.4.34** for
 selecting a catalogued drive-ROM profile and IEC address from a Commodore 64.
 Its BASIC source, tokenizer, reproducible build wrapper, PRG, checksums, and
 documentation are in [the configurator package](<C64 Configurator/README.md>).
-The owner reports that the full V1.4.33 hardware test passed. See the
+The owner reports that the full V1.4.33 hardware test passed; V1.4.34 updates
+the displayed version for OneROM v0.8.2 and retains that tested behavior. See the
 [release notes](<C64 Configurator/CHANGELOG.md>) and
 [test record](<docs/C64_CONFIGURATOR_R20_V1.4.33_TEST.md>).
 
@@ -229,8 +234,8 @@ the UB3 images above contain drive-side ROM profiles, not a C64 KERNAL replaceme
    [Windows x64 HUD executable](1541hud/releases/v0.8.0.58/1541HUD-V0.8.0.58-win-x64.exe)
    and verify it against the adjacent build record. CI also launch-smoke-tests
    the packaged EXE. Apply Only needs
-   UB3 Control USB 0.8.1.17 or newer (the current
-   repository source is 0.8.1.18). See the USB power and saved-address note
+   UB3 Control USB 0.8.1.17 or newer (the v8.2 plugin is 0.8.2.1). See the USB
+   power and saved-address note
    near the top of this README for the Apply Only power-cycle behavior.
 
 ## Build or customize
@@ -261,8 +266,10 @@ For a task-based catalog of setup, build, release, hardware, and historical reco
 | `overlays/`, `consolidation/`, `qualification/` | Host patches, clean build wrappers, and qualification artifacts |
 | `tools/`, `utilities/` | CLI, package validators, maintenance scripts, and ROM-page utilities |
 
-The supported base is the official OneROM v0.8.1 release. See the
-[source provenance](source/one-rom-v0.8.1/1541HUD-SOURCE.json),
+The current source update targets the official OneROM v0.8.2 release; the v8.1
+release artifacts and their hardware records remain historical. See the
+[v8.2 port status and build notes](docs/FIRE24G_V82_PORT_STATUS.md) and
+[source provenance](source/one-rom-v0.8.2/1541HUD-SOURCE.json),
 [contribution guide](CONTRIBUTING.md), [safety notes](SECURITY.md), and
 [package boundary](docs/PUBLIC_PACKAGE_MANIFEST.md).
 

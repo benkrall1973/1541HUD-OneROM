@@ -1,0 +1,51 @@
+{
+  "upstream_commit": "00cee160b74d8c6f850b4fa749c30c182f5e318d",
+  "original_project_ref": "work/v8.2",
+  "original_vendor_tree": "00cee160b74d8c6f850b4fa749c30c182f5e318d",
+  "unchanged_firmware_tree": "00cee160b74d8c6f850b4fa749c30c182f5e318d",
+  "policy": "Derived from the signed official OneROM v0.8.2 release. Retains the project-supported host dependency hardening and excludes unsupported Studio/prototype build trees. Fire-24G Control and passive Monitor core overlays are maintained separately.",
+  "excluded_unsupported_trees": [
+    "rust/studio",
+    "prototypes/studiov2"
+  ],
+  "packages": {
+    "zip": [
+      "8.6.0",
+      "9.5.0"
+    ],
+    "rustls": "0.23.46",
+    "ctutils": "0.4.4",
+    "libz-sys": "1.1.33",
+    "webpki-roots": "1.0.10",
+    "quinn-proto": "0.11.19",
+    "git2": "0.21.0",
+    "built": "0.8.1",
+    "tokio": "1.54.1",
+    "chacha20": "0.10.2",
+    "rustix": "1.1.6",
+    "quinn-udp": "0.5.16",
+    "form_urlencoded": "1.2.3",
+    "url": "2.5.9",
+    "curve25519-dalek": "5.1.0",
+    "pin-project-lite": "0.2.19"
+  },
+  "files_sha256_lf": {
+    "Makefile": "a925e9ee11e22feceb2aa7267856ad8ff935ea4df58efbb5845b50285bc674ca",
+    "rust/Cargo.toml": "13a503312120ea020f5610d9939c237c1f7b0ad841d16fb0e09aec69e91863cf",
+    "rust/fw/Cargo.toml": "c9400e869e18ec35385da53c9a645213bfbae6834da9f1a0a2198e990ddaa109",
+    "rust/cli/Cargo.toml": "e378ee71c9ea8d2afd54e8bfbe7f98213c52d20fc3c7f71a730385e067e6c607",
+    "rust/Cargo.lock": "c22957e88589fc7bcff9c172b1e0103f664d00ed6be6e859fe8896f449a08de9",
+    "README.md": "b3dd6bf3175c8aa434a54208eaf85bd2c4ed7c51384a9ced6c7b0712a6a08296",
+    "rust/cli/build.rs": "51faeabd7774c0e33477550edece7c527dc1342871ac3c4356f7838dc7d2d4a4"
+  },
+  "files_sha256_binary": {
+    "rust/cli/assets/onerom.ico": "9d62d260df75d7f9308046e4b0c2314f2a52f656a4060df2bac87ba7cbff7aa2"
+  },
+  "relocated_shared_assets": [
+    {
+      "from": "rust/studio/assets/onerom.ico",
+      "to": "rust/cli/assets/onerom.ico",
+      "bytes_unchanged": true
+    }
+  ]
+}

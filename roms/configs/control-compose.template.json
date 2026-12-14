@@ -6,8 +6,8 @@
   "categories": ["drive", "firmware", "commodore", "iec"],
   "reserved_pins": ["sel_b", "sel_c", "sel_d"],
   "chip_sets": [
-    {"type":"single","chips":[{"description":"1541HUD USB Control plugin","file":"firmware-control/active-plugins/system/1541HUD-USB-v0.8.1/build/1541-OneROM-1541HUD-USB-v0.8.1.18.bin","type":"system_plugin"}]},
-    {"type":"single","chips":[{"description":"1541HUD Host Control plugin","file":"firmware-control/active-plugins/user/1541HUD-Host-Control-v0.8.1/build/1541-OneROM-1541HUD-Host-Control-v0.8.1.5.bin","type":"user_plugin"}]},
+    {"type":"single","chips":[{"description":"1541HUD USB Control plugin","file":"firmware-control/active-plugins/system/1541HUD-USB-v0.8.2/build/1541-OneROM-1541HUD-USB-v0.8.2.1.bin","type":"system_plugin"}]},
+    {"type":"single","chips":[{"description":"1541HUD Host Control plugin","file":"firmware-control/active-plugins/user/1541HUD-Host-Control-v0.8.2/build/1541-OneROM-1541HUD-Host-Control-v0.8.2.1.bin","type":"user_plugin"}]},
     {"type":"multi","chips":[
       {"label":"PRIVATE ROM SET","description":"C000-DFFF page supplied by owner","file":"roms/private/control/slot0-c000-dfff.bin","type":"2364","cs1":"active_low"},
       {"description":"A000-BFFF page supplied by owner","file":"roms/private/control/slot0-a000-bfff.bin","type":"2364","cs1":"active_low"},

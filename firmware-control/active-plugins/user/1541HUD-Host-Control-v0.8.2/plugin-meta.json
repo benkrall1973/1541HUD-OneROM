@@ -1,0 +1,9 @@
+{
+    "name": "host-control",
+    "display_name": "Host Control of One ROM",
+    "description": "Allows hosts to control One ROM using the ROM Bus Control Protocol",
+    "author": "Piers Finlayson",
+    "source": "https://github.com/piersfinlayson/one-rom",
+    "license": "MIT",
+    "build_output": "build/1541-OneROM-1541HUD-Host-Control-v0.8.2.4.bin"
+}
