@@ -25,10 +25,10 @@ This document defines the public payload boundary for the 1541HUD / OneROM repos
 | Area | Why it is excluded |
 | --- | --- |
 | `roms/private/` and arbitrary ROM payloads | `roms/private/` is ignored by Git and excluded from public packages. Only exact asset files listed in `roms/ASSETS.sha256` are permitted. |
-| Any unlisted complete OneROM firmware `.bin` | Only the named Fire-24G images and the exact-hash C64 Fire-24-F public menu image are allowed. ROM-library inputs follow their own exact asset allowlist. |
-| `firmware-*/releases/`, historical EXEs, `outputs/`, `work/`, and build kits | Generated artifacts, old candidates, or third-party material not yet cleared for public redistribution. |
+| Any unlisted complete OneROM firmware `.bin` | Only the named Fire-24G images, the two manifest-pinned public v0.8.2 Fire-24G candidates, and the exact-hash C64 Fire-24-F public menu image are allowed. ROM-library inputs follow their own exact asset allowlist. |
+| Other files under `firmware-*/releases/`, historical EXEs, `outputs/`, `work/`, and build kits | Generated artifacts, private R20 candidates, or third-party material not cleared for public redistribution. |
 | Any unlisted `.PRG` file, including custom ROM/configuration payloads | Only the V1.4.33 and V1.4.34 C64 Configurator release programs are allowed by the package validator. |
-| Licensed JiffyDOS ROMs and C64 KERNALs; S-JiffyDOS generated images/pages | JiffyDOS is commercial software. Public folders contain documentation and project-authored source only; builders supply licensed inputs. |
+| Licensed JiffyDOS ROMs and C64 KERNALs; S-JiffyDOS generated images/pages | JiffyDOS is commercial software. Public folders contain documentation and project-authored source only; builders supply licensed inputs. The public C64 menu image contains no JiffyDOS or S-JiffyDOS payloads. |
 | USB serial numbers, local paths, SSH helpers, and local diagnostics | Operator/machine-specific information. |
 
 The package validator at `tools/maintenance/Test-Public-Package.ps1` enforces
@@ -67,4 +67,4 @@ a drive ROM. See [notices](../NOTICE.md) and the
 - Exact source/build provenance for the checked-in SpeedDOS+ profile.
 - DOSNAME D64/PRG diagnostic utility is not included; its provenance and license must be cleared before adding it.
 - Detailed per-step setup and results for the owner-reported V1.4.33 C64 hardware test were not supplied; see the test record for the stated boundary.
-- Additional complete OneROM firmware binaries beyond the named Fire-24G images and the single public C64 menu image. The private full C64 menu image remains in the private ROM repository.
+- Additional complete OneROM firmware binaries beyond the named Fire-24G releases/candidates and the single public C64 menu image. The private full C64 menu image remains in the private ROM repository.
