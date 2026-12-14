@@ -173,6 +173,12 @@ The separate [stock two-ROM image](https://github.com/benkrall1973/1541HUD-OneRO
 is the hardware-tested starting point. It contains stock 1541 DOS 2.6 and the
 OneROM bootloader.
 
+The public [v0.8.2 Fire-24G R21 Basic image](firmware-control/releases/v8.2/candidates/onerom-ub3-control-fire24g-r21-basic-no-jiffydos-v0.8.2.4.bin)
+updates the four-profile no-JiffyDOS R21 layout with OneROM v0.8.2 and the
+tested 1541HUD USB and Host-Control plugins 0.8.2.4. The owner has confirmed
+this image works on the drive. Its composition, SHA-256, build instructions,
+and test record are in the [v0.8.2 release notes](docs/PUBLIC_FIRE24G_RELEASES.md).
+
 ### JiffyDOS and S-JiffyDOS
 
 You can make private images from ROMs and tools you are licensed to use. The

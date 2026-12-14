@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# Build a Fire-24G UB3 Control image from tracked source and an owner-supplied
-# ROM manifest. The manifest and its ROM pages deliberately stay outside Git.
+# Build a Fire-24G UB3 Control image from tracked source and a composition JSON.
 set -euo pipefail
 
 if [[ $# -lt 1 || $# -gt 2 ]]; then
-  echo "Usage: $0 <private-config.json> [output.bin]" >&2
+  echo "Usage: $0 <composition.json> [output.bin]" >&2
   exit 64
 fi
 
@@ -22,11 +21,11 @@ host="$root/firmware-control/active-plugins/user/1541HUD-Host-Control-v0.8.2"
 
 [[ -f "$config" ]] || { echo "Private config not found: $config" >&2; exit 66; }
 grep -Fq '1541HUD-USB-v0.8.2' "$config" || {
-  echo "Control config must reference the v0.8.2 USB plugin path; use an updated roms/configs template." >&2
+  echo "Control composition must reference the v0.8.2 USB plugin path; use an updated roms/configs template or the public R21 composition." >&2
   exit 1
 }
 grep -Fq '1541HUD-Host-Control-v0.8.2' "$config" || {
-  echo "Control config must reference the v0.8.2 Host-Control plugin path; use an updated roms/configs template." >&2
+  echo "Control composition must reference the v0.8.2 Host-Control plugin path; use an updated roms/configs template or the public R21 composition." >&2
   exit 1
 }
 command -v arm-none-eabi-gcc >/dev/null

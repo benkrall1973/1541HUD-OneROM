@@ -1,5 +1,35 @@
 # Fire-24G images and flashing
 
+## v0.8.2 public R21 Basic image
+
+The owner-tested [Fire-24G UB3 Control image](../firmware-control/releases/v8.2/candidates/onerom-ub3-control-fire24g-r21-basic-no-jiffydos-v0.8.2.4.bin)
+uses OneROM v0.8.2 with 1541HUD USB and Host-Control plugins 0.8.2.4. It
+provides DOS 2.6 Original, DOS 2.6 1541-II, SpeedDOS, and DolphinDOS 2.0. It
+contains no JiffyDOS or S-JiffyDOS. The default is DOS 2.6 Original at IEC
+address 8. Size is 917,504 bytes; SHA-256 is
+`0EC4CB83F382310D41582A2B5FA433C4647CBF3F0602584D3BF3AB43D56023D8`.
+
+The image was flashed to UB3 Control and the owner confirmed it works. The
+recorded test did not enumerate per-profile results; see the
+[hardware test record](R21_BASIC_V082_HARDWARE_TEST_2026-12-13.md) for scope.
+The C/A/E layout requires the documented 74LS138 decoder wiring. The
+[composition JSON](../releases/r21-basic-no-jiffydos-v0.8.2-compose.json) and
+[build script](../consolidation/scripts/build-control-v0.8.2.sh) are checked in.
+The image and hash are also pinned in
+[`v8.2-candidate-manifest.json`](../releases/v8.2-candidate-manifest.json).
+
+Build the same public composition from the repository root in WSL/Linux:
+
+```bash
+bash consolidation/scripts/build-control-v0.8.2.sh \
+  releases/r21-basic-no-jiffydos-v0.8.2-compose.json \
+  output/onerom-ub3-control-fire24g-r21-basic-no-jiffydos-v0.8.2.4.bin
+```
+
+This uses the tracked OneROM v0.8.2 source, UB3 overlays, Control plugin source,
+and public ROM pages. Keep the output path outside tracked release directories
+until the resulting image has been inspected and qualified.
+
 The [current GitHub release](https://github.com/benkrall1973/1541HUD-OneROM/releases/tag/v8.1-fire24g-ub3-images-2026-11-16)
 contains two **UB3 Control** images. The UB4 Monitor image remains in the
 repository as a separate file; it is not one of the current release downloads.

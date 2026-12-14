@@ -5,7 +5,7 @@ param(
 )
 
 <##
-Validates an exported Fire-24G V8.1 public package. It deliberately validates
+Validates an exported Fire-24G public package. It deliberately validates
 the package directory, not this private engineering repository.
 ##>
 
@@ -69,6 +69,7 @@ $required = @(
     'docs/UB3_CONTROL_CLI_COMPOSITION_GUIDE.md',
     'docs/THIRD_PARTY_DOS_PAGE_PREPARATION.md',
     'docs/PUBLIC_FIRE24G_RELEASES.md',
+    'docs/R21_BASIC_V082_HARDWARE_TEST_2026-12-13.md',
     'docs/STOCK_CONTROL_APPLY_ONLY_CANDIDATE_2026-11-10.md',
     'docs/PUBLIC_PACKAGE_MANIFEST.md',
     'docs/README.md',
@@ -162,6 +163,7 @@ $required = @(
     'releases/onerom-C64-Fire-24-F-public-dos-menu-v0.8.2.bin',
     'releases/v8.2-candidate-manifest.json',
     'releases/stock-2rom-v0.8.2-compose.json',
+    'releases/r21-basic-no-jiffydos-v0.8.2-compose.json',
     'source/one-rom-v0.8.2/Makefile',
     'source/one-rom-v0.8.2/firmware/Makefile',
     'source/one-rom-v0.8.2/plugins/system/usb/Makefile',
@@ -172,6 +174,7 @@ $required = @(
     'firmware-monitor/active-plugins/system/1541HUD-Monitor-USB/Makefile',
     'firmware-monitor/active-plugins/user/1541HUD-Monitor/Makefile',
     'firmware-control/releases/v8.2/candidates/onerom-ub3-control-fire24g-v0.8.2.bin',
+    'firmware-control/releases/v8.2/candidates/onerom-ub3-control-fire24g-r21-basic-no-jiffydos-v0.8.2.4.bin',
     'firmware-monitor/releases/v8.2/candidates/onerom-1541HUD-Monitor-UB4-fire-24-g-v0.8.2.bin',
     'firmware-control/overlays/otp-output-init-v0.8.2.patch',
     'firmware-monitor/overlays/ub4-passive-v0.8.2.patch',
@@ -301,7 +304,7 @@ $badPaths = Get-ChildItem -LiteralPath $PackageRoot -Recurse -Force -File |
         if ($relative -match '^1541hud/releases/v0\.8\.0\.58/1541HUD_V0\.8\.0\.58\.(?:build|dist|onefile-build)/') { return $false }
         # These are synthetic fixtures shipped in the pinned upstream source,
         # not commercial 1541/C64 ROM images. Keep the allowlist exact.
-        $relative -notmatch '^(source/one-rom-v0\.8\.[12]/images/test/(stub-(system|user)-plugin\.bin|0_63_(2048|4096|8192)\.rom|ff8192\.rom|rand_(0\.5KB|1KB|2KB|4KB|8KB|16KB|32KB|48KB|64KB|128KB|256KB|512KB|512KB_alt)\.rom|zero(3|8192)\.rom)|releases/onerom-1541HUD-Control-UB3-fire-24-g-stock-2rom-v0\.8\.1\.bin|releases/onerom-1541HUD-Control-UB3-fire-24-g-stock-2rom-apply-only-v0\.8\.1\.17\.bin|releases/onerom-1541HUD-Monitor-UB4-fire-24-g-v0\.8\.1\.32\.bin|releases/onerom-C64-Fire-24-F-public-dos-menu-v0\.8\.2\.bin|firmware-control/releases/v8\.2/candidates/onerom-ub3-control-fire24g-v0\.8\.2\.bin|firmware-monitor/releases/v8\.2/candidates/onerom-1541HUD-Monitor-UB4-fire-24-g-v0\.8\.2\.bin|tools/onerom-v0\.6\.0-hud1\.exe|1541hud/releases/v0\.8\.0\.58/1541HUD-V0\.8\.0\.58-win-x64\.exe|firmware-monitor/inputs/(1541-OneROM-Bootloader-Universal-v1\.1\.0|1541-c000\.325302-01)\.bin|roms/ramboard/original-cld/ramboard\.d64|C64 Configurator/releases/C64-OneROM-Configurator-r20-V1\.4\.(33|34)\.prg|C64 Configurator/build/C64-OneROM-Configurator-r20-V1\.4\.(33|34)\.prg|c64-kernal-selector/c64_bootloader\.bin)$' -and
+        $relative -notmatch '^(source/one-rom-v0\.8\.[12]/images/test/(stub-(system|user)-plugin\.bin|0_63_(2048|4096|8192)\.rom|ff8192\.rom|rand_(0\.5KB|1KB|2KB|4KB|8KB|16KB|32KB|48KB|64KB|128KB|256KB|512KB|512KB_alt)\.rom|zero(3|8192)\.rom)|releases/onerom-1541HUD-Control-UB3-fire-24-g-stock-2rom-v0\.8\.1\.bin|releases/onerom-1541HUD-Control-UB3-fire-24-g-stock-2rom-apply-only-v0\.8\.1\.17\.bin|releases/onerom-1541HUD-Monitor-UB4-fire-24-g-v0\.8\.1\.32\.bin|releases/onerom-C64-Fire-24-F-public-dos-menu-v0\.8\.2\.bin|firmware-control/releases/v8\.2/candidates/onerom-ub3-control-fire24g-v0\.8\.2\.bin|firmware-control/releases/v8\.2/candidates/onerom-ub3-control-fire24g-r21-basic-no-jiffydos-v0\.8\.2\.4\.bin|firmware-monitor/releases/v8\.2/candidates/onerom-1541HUD-Monitor-UB4-fire-24-g-v0\.8\.2\.bin|tools/onerom-v0\.6\.0-hud1\.exe|1541hud/releases/v0\.8\.0\.58/1541HUD-V0\.8\.0\.58-win-x64\.exe|firmware-monitor/inputs/(1541-OneROM-Bootloader-Universal-v1\.1\.0|1541-c000\.325302-01)\.bin|roms/ramboard/original-cld/ramboard\.d64|C64 Configurator/releases/C64-OneROM-Configurator-r20-V1\.4\.(33|34)\.prg|C64 Configurator/build/C64-OneROM-Configurator-r20-V1\.4\.(33|34)\.prg|c64-kernal-selector/c64_bootloader\.bin)$' -and
         $relative -notmatch '^roms/(stock-dos-2\.6|speeddos-plus|dolphindos-2)/.*\.(bin|rom)$' -and
         $relative -match $forbiddenPath
     }

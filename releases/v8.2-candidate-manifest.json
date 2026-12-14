@@ -1,7 +1,7 @@
 {
   "release_line": "v8.2",
   "upstream": "00cee160b74d8c6f850b4fa749c30c182f5e318d",
-  "status": "Monitor candidate flashed/readback verified and owner-confirmed providing expected feedback; stock Control candidate not flashed",
+  "status": "Public R21 Basic no-JiffyDOS Control image flashed and owner-confirmed working; Monitor candidate flashed/readback verified and owner-confirmed providing expected feedback; stock two-ROM Control candidate not flashed",
   "toolchain": {
     "environment": "WSL Ubuntu 22.04",
     "rustc": "1.99.0",
@@ -20,6 +20,18 @@
       "sha256": "dd795cc8a1f19b3dc6c9a9de7cd933a61ed721fe1941cda4ad7f563f8ecaadd8",
       "inspection": "OneROM CLI parsed v0.8.2 for fire-24-g with two ROM slots and both custom plugins; no errors",
       "hardware_qualification": "not flashed"
+    },
+    {
+      "role": "UB3 Control, public R21 Basic multi-ROM, no JiffyDOS",
+      "core": "0.8.2",
+      "system_plugin": "1541HUD-USB 0.8.2.4",
+      "user_plugin": "Host-Control 0.8.2.4",
+      "composition": "releases/r21-basic-no-jiffydos-v0.8.2-compose.json",
+      "file": "firmware-control/releases/v8.2/candidates/onerom-ub3-control-fire24g-r21-basic-no-jiffydos-v0.8.2.4.bin",
+      "bytes": 917504,
+      "sha256": "0ec4cb83f382310d41582a2b5fa433c4647cbf3f0602584d3bf3ab43d56023d8",
+      "inspection": "OneROM CLI parsed v0.8.2 for Fire-24-G; 11 slots including bootloader; Original, 1541-II, SpeedDOS, DolphinDOS visible; remaining slots hidden; no JiffyDOS or S-JiffyDOS",
+      "hardware_qualification": "flashed to UB3 Fire-24G Control and owner-confirmed working on 2026-12-13; detailed per-profile test scope not separately recorded"
     },
     {
       "role": "UB4 passive Monitor",
