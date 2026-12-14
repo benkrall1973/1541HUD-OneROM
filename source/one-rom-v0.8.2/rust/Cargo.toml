@@ -83,6 +83,7 @@ onerom-rbcp-host = { path="rbcp-host", version="0.1.0" }
 # patch only while it matches airfrog-cli's onerom-config version requirement.
 [patch.crates-io]
 onerom-config = { path="config" }
+airfrog-cli = { path="vendor/airfrog-cli" }
 
 [profile.release]
 opt-level = 3

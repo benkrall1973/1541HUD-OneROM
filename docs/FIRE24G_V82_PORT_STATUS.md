@@ -28,6 +28,16 @@ The custom USB plugins do not include upstream USB 0.3.4's I2C transport. The
 release notes' I2C feature therefore is not part of these Control or Monitor
 images.
 
+## Rust dependency security update
+
+GitHub Dependabot reported five `zip` advisories against
+`source/one-rom-v0.8.2/rust/Cargo.lock`. The vulnerable `zip` 8.6.0 came from
+Airfrog CLI 0.1.0's `zip = "8.2"` requirement. The supported source now vendors
+that small upstream crate and raises the requirement to `zip = "9.5"`; the
+workspace lockfile resolves only `zip` 9.5.0. Airfrog recovery remains enabled.
+The vendor origin, single dependency change, license, and file hashes are
+recorded in `source/one-rom-v0.8.2/1541HUD-SOURCE.json` and the vendor README.
+
 ## IEC address 8/9 correction
 
 The v0.8.2.3 image saved NV2=9 and accepted `ROMIEC_NOW=9`, but the C64 still

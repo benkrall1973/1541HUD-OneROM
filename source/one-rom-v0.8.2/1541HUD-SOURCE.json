@@ -10,7 +10,6 @@
   ],
   "packages": {
     "zip": [
-      "8.6.0",
       "9.5.0"
     ],
     "rustls": "0.23.46",
@@ -29,14 +28,61 @@
     "curve25519-dalek": "5.1.0",
     "pin-project-lite": "0.2.19"
   },
+  "dependency_security_overrides": {
+    "airfrog-cli": {
+      "version": "0.1.0",
+      "upstream": "https://github.com/piersfinlayson/airfrog-v2/tree/c8f04bd8ce57fc682dac87f9364ce358a8606709/rust/airfrog-cli",
+      "change": "Raise the zip dependency from 8.2 to 9.5 to remove the vulnerable zip 8.6.0 resolution and retain Airfrog recovery support."
+    }
+  },
   "files_sha256_lf": {
     "Makefile": "a925e9ee11e22feceb2aa7267856ad8ff935ea4df58efbb5845b50285bc674ca",
-    "rust/Cargo.toml": "13a503312120ea020f5610d9939c237c1f7b0ad841d16fb0e09aec69e91863cf",
+    "rust/Cargo.toml": "86a1a35de8e01a8a55d94ed8fb40ba60224b88613306a98472a0fe86607696f1",
     "rust/fw/Cargo.toml": "c9400e869e18ec35385da53c9a645213bfbae6834da9f1a0a2198e990ddaa109",
     "rust/cli/Cargo.toml": "e378ee71c9ea8d2afd54e8bfbe7f98213c52d20fc3c7f71a730385e067e6c607",
-    "rust/Cargo.lock": "c22957e88589fc7bcff9c172b1e0103f664d00ed6be6e859fe8896f449a08de9",
+    "rust/Cargo.lock": "db689105b11bc32810c7a50810cfd8883a708ad4ee0f4afbbff01d3f2aafbacd",
     "README.md": "b3dd6bf3175c8aa434a54208eaf85bd2c4ed7c51384a9ced6c7b0712a6a08296",
-    "rust/cli/build.rs": "51faeabd7774c0e33477550edece7c527dc1342871ac3c4356f7838dc7d2d4a4"
+    "rust/cli/build.rs": "51faeabd7774c0e33477550edece7c527dc1342871ac3c4356f7838dc7d2d4a4",
+    "rust/vendor/airfrog-cli/.cargo_vcs_info.json": "1eeb19b474ac9001c4f6714bd32516aa2920091bc5d5c26d06aff1e90878e7a2",
+    "rust/vendor/airfrog-cli/build.rs": "a61dbb11cbfc32786767fc4bc550138250910de9ac088bb499b8d3a00812d6b2",
+    "rust/vendor/airfrog-cli/Cargo.toml": "634896687f75d77ced33dd5e58a920ed70d209f07c61a97eb660f420c8f99c5e",
+    "rust/vendor/airfrog-cli/Cargo.toml.orig": "9d9c84aa3fb7f1987ba50f8572fe5b5cb760ec14fcd4828d1cda76c1189f8cc2",
+    "rust/vendor/airfrog-cli/CHANGELOG.md": "942f185ab0d4a9d50877408f03ebef6c4767a6742d338fd2e1303c03ea28e02c",
+    "rust/vendor/airfrog-cli/LICENSE": "e89ee91bc598260d6fe5157e878df4b63164cc5ef80e53d63ef6532324d1e73f",
+    "rust/vendor/airfrog-cli/README.md": "1f24e4f07d21455967292ec1eab58618123c1165d5d083868d569aac9dce124e",
+    "rust/vendor/airfrog-cli/src/args.rs": "87cf70b8ec9658631f3600a3a20adc3d80ff1614778a0aac4bae18dfd0db5250",
+    "rust/vendor/airfrog-cli/src/commission.rs": "39fa87706c9b6cd3ddee89c3a1bad6dfee9044c58ee91c5cf45b8d94516b8770",
+    "rust/vendor/airfrog-cli/src/console.rs": "f740c3d6aec1c7d8ce362d3e9e10e6f7b09fbcd4a66601a64027e5cd5166b20d",
+    "rust/vendor/airfrog-cli/src/error.rs": "9cd5c576ff0e664e2a58438409f05cc21f797e5cc6bcf40966335fd6bb168ef1",
+    "rust/vendor/airfrog-cli/src/esp_rom.rs": "9940226303169b793b2724650140c27f8b3cec1b0ebffea087bd223eeb200d90",
+    "rust/vendor/airfrog-cli/src/extension.rs": "e1948302a53ab1bf258ebc6f482a4115828db00855b13f93071777c02670d9a4",
+    "rust/vendor/airfrog-cli/src/firmware.rs": "f1f150af19105714fe75e246745858eb884c9f72352c4e026f0ab938349c8691",
+    "rust/vendor/airfrog-cli/src/format.rs": "ea0d92b262a71216f39e8ed5a1f40b2b29806a4a740d26d4d768ec5729c5f5f6",
+    "rust/vendor/airfrog-cli/src/keys.rs": "f0c80ad6906d5e411f59d3798a582192ff305b77321a47d0acdf03a90b07b984",
+    "rust/vendor/airfrog-cli/src/led.rs": "c70836be1cd328ecd8cd9398959f5ed3c94d15604638a537def773d95020cd95",
+    "rust/vendor/airfrog-cli/src/lib.rs": "8ff129748ee6fa5cc1f3ba0c6aab6d4d49d729d0285789447590d100e0e473f5",
+    "rust/vendor/airfrog-cli/src/manifest.rs": "3a6dd6d04b04f25ffcd4763571aab92539dfb78e5d965d1e3e42a0a4202a10a9",
+    "rust/vendor/airfrog-cli/src/monitor.rs": "ec86f9fde7d4d54de56e9ac471cb8dd21eb119b8f635e192a8b4741124614221",
+    "rust/vendor/airfrog-cli/src/network.rs": "b73ae56a907aa374ddc76581a4046d9553d53be8b144354faa043ae22b4aba19",
+    "rust/vendor/airfrog-cli/src/pico.rs": "ced2a63de6cce873f10d1c711b01aae68138a26c6203e4e66b451c8661467f0b",
+    "rust/vendor/airfrog-cli/src/recovery.rs": "f7eed05e53096aeb293655e102fe243a78c32a77a123ea785c893a3f40af016e",
+    "rust/vendor/airfrog-cli/src/schema.rs": "daa10e3637cde539061448a9a52ea3f7be5baf3e593205667c74e859cdd481c7",
+    "rust/vendor/airfrog-cli/src/select.rs": "0778263f7b72e48a516f2c1500376e8e1670a9a78f08f0b1df0726cb920dba8d",
+    "rust/vendor/airfrog-cli/src/self_cmd.rs": "d73cda7061bd95a27ebd750c7122e36a8543278febe481486788c06002831ae5",
+    "rust/vendor/airfrog-cli/src/serial.rs": "5fae5cf5aa305e98132633b4e65941df601cb5ba5cfc7b32ae85b71165295761",
+    "rust/vendor/airfrog-cli/src/signed.rs": "e2216c6e8e8107242f1933ba19eabd2d223a77845ef1712b64dc234352fe6075",
+    "rust/vendor/airfrog-cli/src/target.rs": "432eb1cdb056a66e8753e46c04a023cbb596e5581d785468361f33fba25e1f38",
+    "rust/vendor/airfrog-cli/src/tests/airfrog.rs": "8253bcb76f081f41ea2266124f8d1fd5b2ab844d657e1ff4d30e4fdafab9cd94",
+    "rust/vendor/airfrog-cli/src/tests/commission.rs": "debfdac0386200ff084616a94b63a0907fabfb43baf3bb99cf75567e2bf79854",
+    "rust/vendor/airfrog-cli/src/tests/extensions.rs": "33ffb05022f8f9c333d6912ccf70f57814b95cafd0b3f17b92b3bddbace59028",
+    "rust/vendor/airfrog-cli/src/tests/led.rs": "0a565e69fe173ba44cf21f21465a1c590e667e0bba2eb5e5854327f5c3710763",
+    "rust/vendor/airfrog-cli/src/tests/manifests.rs": "c145d3783ffdacafe69db3f1df4339f33bb63a75db40691f8e584c6216572ffb",
+    "rust/vendor/airfrog-cli/src/tests/mod.rs": "a4a4afa7edbe40aa36027bda9f0d8298b9a1a6f8ed9fd31168ca5a014f181c06",
+    "rust/vendor/airfrog-cli/src/tests/recovery.rs": "004d568f207823ceee64f3632f952e99c59f63e3bed1efd279036cdbffb94a66",
+    "rust/vendor/airfrog-cli/src/tests/security.rs": "c34b614df27c6c2f292b478ad27de04ce6da29dbf97bb3f5ae958d4f27a44f97",
+    "rust/vendor/airfrog-cli/src/tests/self_cmd.rs": "8f9badea94b60f3c41b4a571142be3e78b348de30be1c1e2f6749d18f41fdd7b",
+    "rust/vendor/airfrog-cli/src/tests/target.rs": "65c55a51d9fbb5925b132c31ec5472d244a4d90869964f8a3f3978b53b0f97d9",
+    "rust/vendor/airfrog-cli/VENDORED.md": "35d8d79283bb46d3cdb83cb7a18998b3b9ef0feb1ccf214db7c72520be171c0c"
   },
   "files_sha256_binary": {
     "rust/cli/assets/onerom.ico": "9d62d260df75d7f9308046e4b0c2314f2a52f656a4060df2bac87ba7cbff7aa2"
