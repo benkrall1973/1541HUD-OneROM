@@ -218,13 +218,12 @@ the UB3 images above contain drive-side ROM profiles, not a C64 KERNAL replaceme
 
 3. Confirm the serial and choose the image for that board. Download UB3 Control
    images from the
-   [public image status and downloads](docs/PUBLIC_FIRE24G_RELEASES.md). The
-   v8.1 GitHub release is historical; the v0.8.2 R21 candidate and its hash
-   are documented there.
-   The UB4 Monitor image is a
-   [separate repository file](releases/onerom-1541HUD-Monitor-UB4-fire-24-g-v0.8.1.32.bin),
-   with its hash in the [release manifest](releases/v8.1-manifest.json). Then
-   flash the selected image with `program --verify`:
+   [public image status and downloads](docs/PUBLIC_FIRE24G_RELEASES.md) or the
+   [latest tested v8.2 GitHub release](https://github.com/benkrall1973/1541HUD-OneROM/releases/tag/v8.2-fire24g-tested-images-2026-12-14).
+   For UB4, download the Monitor asset from that release; UB3 Control and UB4
+   Monitor images are not interchangeable. The v8.1 GitHub release is retained
+   as a historical download. Then flash the selected image with
+   `program --verify`:
 
    ```powershell
    ./tools/onerom-v0.6.0-hud1.exe --serial <SERIAL> program `
