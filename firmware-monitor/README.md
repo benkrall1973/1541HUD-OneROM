@@ -11,7 +11,7 @@ plugins, and wiring separate from UB3 Control.
 - Monitor USB system plugin: **0.8.2.1**, rebuilt for v0.8.2 picobootx
 - Image: `releases/v8.2/candidates/onerom-1541HUD-Monitor-UB4-fire-24-g-v0.8.2.bin`
 - Size: 229,376 bytes; SHA-256: `cbdb29fbe26a288920a89e6cb31bb5fdf0320948bdb4d04ce6474061b8a9a648`
-- Flashed to the UB4 Monitor, Fire-24G serial `77920CCCA13D0FC9`, on 2026-12-13. Flash verification passed.
+- Flashed to the owner's UB4 Monitor, Fire-24G, on 2026-12-13. Flash verification passed.
 - Post-flash inspection: OneROM v0.8.2 Running; Monitor USB 0.8.2.1; Monitor user plugin 0.8.1.32; slot 0 in standby.
 - Owner reports the Monitor is providing all expected feedback on 2026-12-13.
 - Specific LED-persistence and power-cycle outcomes were not separately recorded.

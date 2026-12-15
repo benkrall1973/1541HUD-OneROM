@@ -48,8 +48,8 @@ now drive LOW for address 8 and HIGH for address 9, and verify output direction
 and level. This high-drive behavior is specific to the owner's modified board;
 stock Fire-24G documentation identifies GPIO26 as 3.3V-only.
 
-The v0.8.2.4 private r20 image has been flashed to Control serial
-`9CCDD432EB4A1A98` with flash readback verification. After the owner removed
+The v0.8.2.4 private r20 image has been flashed to UB3 Control with flash
+readback verification. After the owner removed
 pin 15 from the parallel-cable interposer, the owner confirmed the v0.8.2 image
 passes the IEC address change.
 
@@ -67,7 +67,7 @@ Builds used WSL Ubuntu 22.04, Rust/Cargo 1.99.0, and Arm GNU Toolchain
 | UB4 Monitor core with passive overlay | Built, 44,508-byte base firmware |
 | Monitor USB plugin 0.8.2.1 | Compiled and linked |
 | Monitor user plugin 0.8.1.32 | Compiled and linked against the v0.8.2 API headers |
-| UB4 Monitor composed image | Flashed and readback-verified on serial `77920CCCA13D0FC9`; running v0.8.2 with Monitor USB 0.8.2.1, Monitor user plugin 0.8.1.32, slot 0 standby; owner reports all expected Monitor feedback |
+| UB4 Monitor composed image | Flashed and readback-verified on the owner's UB4 board; running v0.8.2 with Monitor USB 0.8.2.1, Monitor user plugin 0.8.1.32, slot 0 standby; owner reports all expected Monitor feedback |
 | UB3 Control composed image | Built and inspected as OneROM 0.8.2 / Fire-24G with public stock DOS 2.6 two-ROM set |
 
 The Monitor image is 229,376 bytes with SHA-256

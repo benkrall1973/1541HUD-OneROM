@@ -43,7 +43,7 @@
       "bytes": 229376,
       "sha256": "cbdb29fbe26a288920a89e6cb31bb5fdf0320948bdb4d04ce6474061b8a9a648",
       "inspection": "OneROM CLI parsed v0.8.2 for fire-24-g; standby enabled at boot; no errors",
-      "hardware_qualification": "flashed and readback verified to UB4 Fire-24G serial 77920CCCA13D0FC9 on 2026-12-13; running v0.8.2 with slot 0 standby; owner reports all expected Monitor feedback; specific LED persistence and USB reconnect outcomes not separately recorded"
+      "hardware_qualification": "flashed and readback verified on the owner's UB4 Fire-24G board on 2026-12-13; running v0.8.2 with slot 0 standby; owner reports all expected Monitor feedback; specific LED persistence and USB reconnect outcomes not separately recorded"
     },
     {
       "role": "Public C64 Fire-24-F DOS menu",
