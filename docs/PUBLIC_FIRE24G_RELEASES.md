@@ -30,13 +30,21 @@ This uses the tracked OneROM v0.8.2 source, UB3 overlays, Control plugin source,
 and public ROM pages. Keep the output path outside tracked release directories
 until the resulting image has been inspected and qualified.
 
-The existing [GitHub release tagged v8.1](https://github.com/benkrall1973/1541HUD-OneROM/releases/tag/v8.1-fire24g-ub3-images-2026-11-16)
-contains two **UB3 Control** images and the Windows HUD executable. The v0.8.2
-R21 image above is a checked-in, owner-tested candidate and is not attached to
-a GitHub release. The UB4 Monitor image remains a separate repository file.
-All Fire-24G images target OneROM **Fire-24G** hardware only.
+## Current GitHub release: v8.2 Fire-24G tested images
 
-## Assets in the existing v8.1 GitHub release
+The [v8.2 release](https://github.com/benkrall1973/1541HUD-OneROM/releases/tag/v8.2-fire24g-tested-images-2026-12-14)
+attaches the owner-tested public UB3 R21 Control image and the owner-tested
+UB4 passive Monitor image. The release includes a manifest and SHA-256 sums.
+The UB3 image contains no JiffyDOS or S-JiffyDOS. The stock two-ROM UB3 build
+and the public C64 Fire-24-F menu image are not included because their v0.8.2
+records do not claim hardware qualification. All Fire-24G images target
+OneROM **Fire-24G** hardware only.
+
+## Historical v8.1 GitHub release
+
+The [v8.1 release](https://github.com/benkrall1973/1541HUD-OneROM/releases/tag/v8.1-fire24g-ub3-images-2026-11-16)
+is retained for historical downloads. Its images predate the current v0.8.2
+firmware and plugins.
 
 | Image | Download name | Size | SHA-256 | Status |
 | --- | --- | ---: | --- | --- |
