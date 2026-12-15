@@ -95,7 +95,7 @@ what has been exercised on hardware and the boundaries of that evidence.
 
 ### C64 public menu image
 
-The public repository includes a [Fire-24-F C64 menu image for OneROM v0.8.2](docs/C64_PUBLIC_MENU_V0.8.2.md), built from the public ROM library. It offers the stock Original, DolphinDOS 2.0, and SpeedDOS+ 2.7 KERNALs; it contains no JiffyDOS or S-JiffyDOS. The MIT-licensed [selector source and bootloader](c64-kernal-selector/README.md) remain available with the reproducible image build recipe.
+The public repository includes a [Fire-24-F C64 menu image for OneROM v0.8.2](docs/C64_PUBLIC_MENU_V0.8.2.md), built from the public ROM library. It offers the stock Original, DolphinDOS 2.0, and SpeedDOS+ 2.7 KERNALs; it contains no JiffyDOS or S-JiffyDOS. **The Ultimate1541 cannot be used with the OneROM alternate-KERNAL boot menu; it will not work. If you use an Ultimate1541, use a fixed C64 KERNAL setup with no menu.** The MIT-licensed [selector source and bootloader](c64-kernal-selector/README.md) remain available with the reproducible image build recipe.
 
 ### C64 KERNAL selector bootloader
 
@@ -218,7 +218,9 @@ the UB3 images above contain drive-side ROM profiles, not a C64 KERNAL replaceme
 
 3. Confirm the serial and choose the image for that board. Download UB3 Control
    images from the
-   [release page](https://github.com/benkrall1973/1541HUD-OneROM/releases/tag/v8.1-fire24g-ub3-images-2026-11-16).
+   [public image status and downloads](docs/PUBLIC_FIRE24G_RELEASES.md). The
+   v8.1 GitHub release is historical; the v0.8.2 R21 candidate and its hash
+   are documented there.
    The UB4 Monitor image is a
    [separate repository file](releases/onerom-1541HUD-Monitor-UB4-fire-24-g-v0.8.1.32.bin),
    with its hash in the [release manifest](releases/v8.1-manifest.json). Then

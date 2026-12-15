@@ -18,6 +18,10 @@ Use this index to find the maintained setup, build, release, hardware, and ROM g
 - [Host dependency overlay](HOST_DEPENDENCY_OVERLAY.md) and [dependency audit](HOST_DEPENDENCY_AUDIT_2026-11-17.md) — pinned host fixes and their audit record.
 - [C64 OneROM menu bootloader](../c64-kernal-selector/README.md), [C64 drive selector](<../C64 Configurator/README.md>), and [drive ROM catalog](../roms/README.md) — separate C64-side tools and drive-side ROM resources.
 
+## C64 KERNAL menu
+
+- [Public OneROM v0.8.2 C64 menu image](C64_PUBLIC_MENU_V0.8.2.md) — public ROM choices, image hash, rebuild instructions, and Ultimate1541 compatibility warning.
+
 ## Releases and qualification
 
 - [Fire-24G release index](PUBLIC_FIRE24G_RELEASES.md) — current public images, download locations, and board matching.

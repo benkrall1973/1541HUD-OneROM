@@ -22,6 +22,10 @@ Slot order:
 
 The stock BASIC and character ROMs remain in the C64 motherboard sockets. The image was built and inspected with the OneROM CLI; it has not been separately flashed or hardware-tested. The private v0.8.2 full-ROM image was hardware-tested, including JiffyDOS selection and cold boot, and remains in the private ROM repository.
 
+## Compatibility warning
+
+The Ultimate1541 cannot be used with the OneROM alternate-KERNAL boot menu; it will not work. If you use an Ultimate1541, use a fixed C64 KERNAL setup with no menu.
+
 ## Rebuild
 
 From the repository root, run:
