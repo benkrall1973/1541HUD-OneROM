@@ -4,7 +4,7 @@ This package contains the MIT-licensed C64 OneROM menu bootloader source, its 8 
 
 The selector can list KERNAL images stored in OneROM, save the chosen slot, and boot it. Hold Commodore (C=), Run/Stop, or Q during startup to open the menu. The exact menu behavior also depends on the OneROM firmware, plugins, and composition configuration.
 
-> **Ultimate1541 compatibility:** The Ultimate1541 cannot be used with the OneROM alternate-KERNAL boot menu; it will not work. If you use an Ultimate1541, use a fixed C64 KERNAL setup with no menu. See the [public menu compatibility notes](../docs/C64_PUBLIC_MENU_V0.8.2.md#compatibility-warning).
+> **Ultimate 1541 compatibility** — To use the OneROM C64 Bootloader, leave the alternate KERNAL setting on the Ultimate 1541 disabled. If an alternate KERNAL is configured, holding the Commodore (C=) key during startup boots the C64 with that KERNAL instead of opening the OneROM menu. See the [public menu compatibility notes](../docs/C64_PUBLIC_MENU_V0.8.2.md#compatibility-warning).
 
 ## Build the bootloader
 
