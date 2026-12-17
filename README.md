@@ -95,7 +95,7 @@ what has been exercised on hardware and the boundaries of that evidence.
 
 ### C64 public menu image
 
-The public repository includes a [Fire-24-F C64 menu image for OneROM v0.8.2](docs/C64_PUBLIC_MENU_V0.8.2.md), built from the public ROM library. It offers the stock Original, DolphinDOS 2.0, and SpeedDOS+ 2.7 KERNALs; it contains no JiffyDOS or S-JiffyDOS. **To use the OneROM C64 Bootloader, leave the alternate KERNAL setting on the Ultimate 1541 disabled. If an alternate KERNAL is configured, holding the Commodore (C=) key during startup boots the C64 with that KERNAL instead of opening the OneROM menu.** The MIT-licensed [selector source and bootloader](c64-kernal-selector/README.md) remain available with the reproducible image build recipe.
+The public repository includes a [Fire-24-F C64 menu image for OneROM v0.8.2](docs/C64_PUBLIC_MENU_V0.8.2.md), built from the public ROM library. It offers the stock Original, DolphinDOS 2.0, and SpeedDOS+ 2.7 KERNALs; it contains no JiffyDOS or S-JiffyDOS. **If you use the optional Ultimate 1541 cartridge with the OneROM C64 Bootloader, leave the cartridge’s alternate KERNAL setting disabled. If you configure an alternate KERNAL on the cartridge, holding the Commodore (C=) key during startup boots the C64 with that KERNAL instead of opening the OneROM menu.** The MIT-licensed [selector source and bootloader](c64-kernal-selector/README.md) remain available with the reproducible image build recipe.
 
 ### C64 KERNAL selector bootloader
 
