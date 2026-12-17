@@ -24,7 +24,7 @@ The stock BASIC and character ROMs remain in the C64 motherboard sockets. The im
 
 ## Compatibility warning
 
-The Ultimate1541 cannot be used with the OneROM alternate-KERNAL boot menu; it will not work. If you use an Ultimate1541, use a fixed C64 KERNAL setup with no menu.
+To use the OneROM C64 Bootloader, leave the alternate KERNAL setting on the Ultimate 1541 disabled. If an alternate KERNAL is configured, holding the Commodore (C=) key during startup boots the C64 with that KERNAL instead of opening the OneROM menu.
 
 ## Rebuild
 
