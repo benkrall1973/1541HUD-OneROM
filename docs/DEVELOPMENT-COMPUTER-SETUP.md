@@ -140,4 +140,3 @@ Code signing is release infrastructure and is not needed for local unsigned buil
 - `C64 Configurator/README.md`
 - `c64-kernal-selector/README.md`
 - `firmware-control/` and `firmware-monitor/` build wrappers and Makefiles
-
