@@ -1,16 +1,30 @@
-# 1541HUD / OneROM Fire-24G
+# 1541HUD: More control over a real Commodore 1541
 
-1541HUD adds USB control and optional drive monitoring to a OneROM Fire-24G
-installation in a Commodore 1541. The **UB3 Control** board serves drive ROMs,
-sets the IEC address, resets the drive, manages optional write-protect control,
-and sets LED behavior. The optional **UB4 Monitor** board passively reports
-motor and track activity, RPM, disk density, SYNC, and validated disk-header
-activity; it does not control the drive.
+Built around low-cost OneROM Fire-24G boards, 1541HUD adds drive ROM selection,
+configuration, and optional live monitoring to original Commodore 1541
+hardware. Your 1541 keeps its original CPU: OneROM supplies the drive firmware,
+and the 1541's processor runs it. Keep multiple compatible drive ROMs available
+and select one without swapping ROM chips.
 
-1541HUD is the Windows dashboard for those boards. It combines live drive
-telemetry with direct Control-board actions, so it can show what the drive is
-doing while giving you a place to change its supported settings. The Monitor
-is optional: ROM serving and Control functions run on UB3 without UB4.
+Choose the active drive ROM and set the IEC device address from the Windows
+HUD. You can also do both from the C64 with the **C64 OneROM Configurator**
+(1541 OneROM Selector). It reads the ROM catalog already installed on OneROM
+and selects a profile and address; it does not create or install ROM images.
+The Windows HUD also provides drive reset and, with the required external
+circuit, optional write-protect control.
+
+Faster DOS options need matching support on the C64. JiffyDOS needs its
+matching C64 KERNAL for fast serial transfers. DolphinDOS needs its C64-side
+software, a parallel cable, and compatible drive-side RAM for its parallel fast
+path. Selecting the drive ROM alone does not provide the full speed increase.
+Switch back to Commodore DOS when you want a different setup or a comparison.
+
+Add the optional **UB4 Monitor** to see motor and SYNC activity, RPM, disk
+density, head movement, track position, and write-protect state. Log and filter
+activity to watch a load or look for clues when a disk behaves unexpectedly.
+Start with ROM selection and configuration, then add monitoring if you want it.
+Project-authored software and documentation are open source; compatible ROM
+payloads can have separate licensing terms.
 
 
 > **USB power and saved IEC address:** USB host +5 V at the Fire-24G USB port
@@ -87,6 +101,7 @@ for version requirements and connection details.
 | **UB3 Control** | Drive control and ROM serving | Serves the selected drive ROM, handles configured IEC address and reset functions, and supports optional write-protect control. |
 | **UB4 Monitor** | Passive capture | Samples documented drive signals and reports telemetry to the HUD; it does not control the drive. |
 | **1541HUD for Windows** | Dashboard | Displays Monitor data and sends supported settings/actions to the assigned Control or Monitor board over USB. |
+| **C64 OneROM Configurator** | C64 utility | The 1541 OneROM Selector reads the installed catalog and selects a drive ROM profile and IEC address over IEC; it does not create or flash ROM images. |
 | **OneROM CLI** | Setup and maintenance | Scans for boards, inspects and programs firmware, and verifies flashed images. It is separate from the HUD application. |
 
 Control and Monitor firmware images are different board roles and are not
