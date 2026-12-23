@@ -114,7 +114,7 @@ the displayed version for OneROM v0.8.2 and retains that tested behavior. See th
 
 ## Drive ROMs you can use
 
-The public [r21 Basic image](https://github.com/benkrall1973/1541HUD-OneROM/releases/tag/v8.1-fire24g-ub3-images-2026-11-16)
+The current public [v0.8.2 r21 Basic image](docs/PUBLIC_FIRE24G_RELEASES.md)
 contains four selectable drive ROM profiles. Choose the matching C64 KERNAL
 for fast DOS features; a drive ROM and a C64 KERNAL are separate things.
 
@@ -158,11 +158,9 @@ installation requirements before ordering; installation in a 1541C can be
 difficult.
 
 
-The r21 image starts with **DOS 2.6 Original** and IEC address **8**. It omits
-JiffyDOS and S-JiffyDOS. It has been flashed and tested in a drive: the owner
-confirmed Commodore DOS, SpeedDOS, DolphinDOS 2.0, parallel cable operation,
-IEC address control, and write-protect status and override. See the
-[r21 hardware test record](docs/R21_BASIC_HARDWARE_TEST_2026-11-16.md).
+The historical v8.1 r21 image started with **DOS 2.6 Original** and IEC
+address **8**. It omitted JiffyDOS and S-JiffyDOS. Its drive-test record
+remains available at [R21 BASIC hardware test](docs/R21_BASIC_HARDWARE_TEST_2026-11-16.md).
 All four r21 drive profiles use the three-page **C/A/E layout** and require
 the documented **74LS138 decoder wiring** (X1 to `/Y5`, pin 10; X2 to `/Y7`,
 pin 7). The complete ROM composition is in
@@ -170,8 +168,9 @@ pin 7). The complete ROM composition is in
 Use the stock two-ROM image for a direct X1 socket-wiring setup.
 
 The separate [stock two-ROM image](https://github.com/benkrall1973/1541HUD-OneROM/releases/tag/v8.1-fire24g-ub3-images-2026-11-16)
-is the hardware-tested starting point. It contains stock 1541 DOS 2.6 and the
-OneROM bootloader.
+is a historical hardware-tested image. It contains stock 1541 DOS 2.6 and the
+OneROM bootloader. For current public images and their qualification status,
+use the [v8.2 release index](docs/PUBLIC_FIRE24G_RELEASES.md).
 
 The public [v0.8.2 Fire-24G R21 Basic image](firmware-control/releases/v8.2/candidates/onerom-ub3-control-fire24g-r21-basic-no-jiffydos-v0.8.2.4.bin)
 updates the four-profile no-JiffyDOS R21 layout with OneROM v0.8.2 and the
@@ -205,10 +204,12 @@ the UB3 images above contain drive-side ROM profiles, not a C64 KERNAL replaceme
 
 ## Get started
 
-1. Read the [baseline runbook](docs/V81_BASELINE_RUNBOOK.md) and
-   [verified wiring guide](docs/FIRE24G-VERIFIED-WIRING.md). These images are
+1. Read the [current public release index](docs/PUBLIC_FIRE24G_RELEASES.md)
+   and [verified wiring guide](docs/FIRE24G-VERIFIED-WIRING.md). These images are
    for Fire-24G boards; UB3 Control and UB4 Monitor images are not interchangeable.
-   Match the r21 C/A/E decoder requirement above to your physical wiring before flashing.
+   Match the selected image's decoder requirement above to your physical wiring
+   before flashing. The [v8.1 baseline runbook](docs/V81_BASELINE_RUNBOOK.md)
+   is retained as historical reference only.
 2. Close 1541HUD, connect only the board you intend to program, enter BOOTSEL,
    and scan for its serial:
 

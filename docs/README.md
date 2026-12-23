@@ -4,10 +4,14 @@ Use this index to find the maintained setup, build, release, hardware, and ROM g
 
 ## Setup and operation
 
-- [Baseline runbook](V81_BASELINE_RUNBOOK.md) — initial Fire-24G setup and workflow.
+- [Current release index](PUBLIC_FIRE24G_RELEASES.md) — current v8.2 images, downloads, and qualification status.
 - [Build and install](FIRE24G_V81_BUILD_AND_INSTALL.md) — prerequisites and supported installation path.
 - [Verified wiring](FIRE24G-VERIFIED-WIRING.md) — UB3 Control and UB4 Monitor wiring.
 - [Windows CLI](WINDOWS_CLI.md) — scan, inspect, program, and verify.
+- [Desktop session handoff](CHATGPT_DESKTOP_HANDOFF.md) — set up the public repository in a fresh ChatGPT desktop/Codex session.
+
+The [v8.1 baseline runbook](V81_BASELINE_RUNBOOK.md) is a historical record,
+not the current branch baseline.
 
 ## Build and image composition
 
