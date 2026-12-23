@@ -22,6 +22,9 @@ Switch back to Commodore DOS when you want a different setup or a comparison.
 Add the optional **UB4 Monitor** to see motor and SYNC activity, RPM, disk
 density, head movement, track position, and write-protect state. Log and filter
 activity to watch a load or look for clues when a disk behaves unexpectedly.
+An optional Raspberry Pi touchscreen setup can show the 1541HUD activity
+display beside the drive. It has been used successfully, though its setup and
+update notes may be less current than the Windows HUD documentation.
 Start with ROM selection and configuration, then add monitoring if you want it.
 Project-authored software and documentation are open source; compatible ROM
 payloads can have separate licensing terms.
