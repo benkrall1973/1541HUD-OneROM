@@ -1,7 +1,9 @@
-# v8.1 consolidated baseline
+# Historical v8.1 consolidated baseline
 
-This is the public default branch and the single active Fire-24G baseline.
-It combines Control, Monitor and HUD V51.
+This document records the v8.1 Fire-24G baseline. It is retained for historical
+test and recovery context; it is not the current public branch baseline. For
+current image versions and qualification status, use
+[`PUBLIC_FIRE24G_RELEASES.md`](PUBLIC_FIRE24G_RELEASES.md).
 
 | Component | Version |
 | --- | --- |
