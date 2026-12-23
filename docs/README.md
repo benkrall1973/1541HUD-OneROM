@@ -8,6 +8,7 @@ Use this index to find the maintained setup, build, release, hardware, and ROM g
 - [Build and install](FIRE24G_V81_BUILD_AND_INSTALL.md) — prerequisites and supported installation path.
 - [Verified wiring](FIRE24G-VERIFIED-WIRING.md) — UB3 Control and UB4 Monitor wiring.
 - [Windows CLI](WINDOWS_CLI.md) — scan, inspect, program, and verify.
+- [Development computer setup](DEVELOPMENT-COMPUTER-SETUP.md) — Windows and WSL/Linux tools for building OneROM, 1541HUD, and the C64 utilities.
 - [Desktop session handoff](CHATGPT_DESKTOP_HANDOFF.md) — set up the public repository in a fresh ChatGPT desktop/Codex session.
 
 The [v8.1 baseline runbook](V81_BASELINE_RUNBOOK.md) is a historical record,

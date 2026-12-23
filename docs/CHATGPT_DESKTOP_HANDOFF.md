@@ -20,11 +20,13 @@ old chat history is optional context.
 
 1. [`README.md`](../README.md) — system overview, current public image choices,
    and safe starting steps.
-2. [`docs/PUBLIC_FIRE24G_RELEASES.md`](PUBLIC_FIRE24G_RELEASES.md) — current
+2. [`docs/DEVELOPMENT-COMPUTER-SETUP.md`](DEVELOPMENT-COMPUTER-SETUP.md) —
+   tools and build prerequisites for the new computer.
+3. [`docs/PUBLIC_FIRE24G_RELEASES.md`](PUBLIC_FIRE24G_RELEASES.md) — current
    public image downloads, hashes, and test status.
-3. [`docs/VALIDATION_MATRIX.md`](VALIDATION_MATRIX.md) — verified behavior and
+4. [`docs/VALIDATION_MATRIX.md`](VALIDATION_MATRIX.md) — verified behavior and
    explicit limits of the available evidence.
-4. Use [`docs/README.md`](README.md) to find task-specific build, wiring,
+5. Use [`docs/README.md`](README.md) to find task-specific build, wiring,
    qualification, and historical records.
 
 ## Working rules
